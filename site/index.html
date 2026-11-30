@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gauntlet is The Singularity Workshop's adversarial proving ground: deterministic campaigns, trusted probes, and provenance-bound evidence.">
+  <title>Gauntlet — The Singularity Workshop</title>
+  <style>
+    :root { color-scheme: dark; --bg:#10141d; --panel:#1a2230; --line:#354256; --ink:#edf2f8; --muted:#a9b7c9; --gold:#e5b75b; --green:#8fd5a5; --red:#f08b86; --blue:#8ab8e8; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:radial-gradient(ellipse at 15% 0%,#26334a 0,transparent 42%),var(--bg); color:var(--ink); font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif; }
+    a { color:var(--blue); text-underline-offset:3px; }
+    a:hover { color:#c4dcf7; }
+    .wrap { width:min(1120px,calc(100% - 40px)); margin:auto; }
+    header { padding:72px 0 44px; border-bottom:1px solid var(--line); }
+    .eyebrow { color:var(--gold); font-size:.78rem; font-weight:750; letter-spacing:.16em; text-transform:uppercase; }
+    h1 { max-width:850px; margin:.35rem 0 1rem; font-size:clamp(2.8rem,8vw,5.8rem); line-height:.98; letter-spacing:-.055em; }
+    .lead { max-width:760px; color:var(--muted); font-size:1.2rem; }
+    .actions { display:flex; flex-wrap:wrap; gap:18px; margin-top:26px; }
+    .actions a { border:1px solid var(--line); border-radius:999px; padding:9px 16px; text-decoration:none; }
+    main { padding:42px 0 72px; }
+    section { margin:0 0 46px; }
+    h2 { font-size:1.65rem; margin:0 0 12px; letter-spacing:-.025em; }
+    h3 { margin:.2rem 0 .45rem; font-size:1.05rem; }
+    p { margin:.45rem 0 1rem; }
+    .muted { color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+    .card { background:linear-gradient(145deg,#202b3b,var(--panel)); border:1px solid var(--line); border-radius:16px; padding:20px; }
+    .step { display:flex; gap:14px; align-items:flex-start; }
+    .num { flex:0 0 34px; height:34px; display:grid; place-items:center; border:1px solid var(--gold); border-radius:50%; color:var(--gold); font-weight:750; }
+    .state { display:inline-block; margin:3px 5px 3px 0; border:1px solid var(--line); border-radius:999px; padding:3px 10px; color:var(--muted); font-size:.82rem; }
+    .state.pass { color:var(--green); border-color:#426d52; }
+    .state.fail { color:var(--red); border-color:#754744; }
+    .state.block { color:var(--gold); border-color:#76623a; }
+    .callout { border-left:3px solid var(--gold); padding:12px 18px; background:#202a38; color:var(--muted); }
+    footer { border-top:1px solid var(--line); padding:24px 0 42px; color:var(--muted); font-size:.9rem; }
+    @media (prefers-reduced-motion:no-preference) { .card { transition:transform .18s ease,border-color .18s ease; } .card:hover { transform:translateY(-2px); border-color:#71839c; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">The Singularity Workshop · Adversarial assurance</div>
+      <h1>The proving ground.</h1>
+      <p class="lead">Gauntlet puts declared candidates through bounded, repeatable trials. It turns observations into deterministic findings and provenance-bound reports—so the Workshop can distinguish demonstrated behavior from assumption.</p>
+      <nav class="actions" aria-label="Primary links">
+        <a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet">Source repository</a>
+        <a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/blob/development/docs/RELEASE_READINESS.md">Readiness and evidence</a>
+        <a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/blob/development/docs/BADGE_SPEC.md">Mechanical badge specification</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section>
+      <h2>Where Gauntlet belongs</h2>
+      <p>Experiences and tools are assembled from capabilities owned by specialized Workshop repositories. Gauntlet is the proving ground that checks declared behavior against trusted campaigns, probes, and invariants. It does not own the domains being tested, and it does not decide whether a candidate may be released.</p>
+      <div class="grid">
+        <article class="card"><h3>Domain owners</h3><p class="muted">Physics owns physical models. Experiences owns Experience composition and lifecycle. SURPS owns roleplaying ontology and rules. StoryBuilder owns narrative construction and canon.</p></article>
+        <article class="card"><h3>Gauntlet</h3><p class="muted">Runs trusted campaign definitions, evaluates findings, checks report integrity, and preserves exact candidate and profile identity.</p></article>
+        <article class="card"><h3>CiAi</h3><p class="muted">Independently correlates CI runs and evidence, evaluates dependency policy, and orchestrates pipeline progression. Gauntlet reports are evidence inputs—not CiAi verdicts.</p></article>
+      </div>
+    </section>
+    <section>
+      <h2>From candidate to evidence</h2>
+      <div class="grid">
+        <article class="card step"><span class="num">1</span><div><h3>Declare</h3><p class="muted">Identify the exact repository, candidate revision, artifact, campaign profile, and required probes.</p></div></article>
+        <article class="card step"><span class="num">2</span><div><h3>Exercise</h3><p class="muted">Run trusted probes and bounded campaign logic. Candidate-controlled execution remains disabled until independent host isolation is qualified.</p></div></article>
+        <article class="card step"><span class="num">3</span><div><h3>Evaluate</h3><p class="muted">Apply deterministic assertions and preserve findings, completeness, and report provenance.</p></div></article>
+        <article class="card step"><span class="num">4</span><div><h3>Adjudicate</h3><p class="muted">CiAi independently validates exact-run evidence and applies its own dependency and gate policy. A human retains release authority.</p></div></article>
+      </div>
+    </section>
+    <section>
+      <h2>Evidence is not a binary decoration</h2>
+      <p>Gauntlet keeps materially different outcomes visible. A candidate can fail a valid campaign; evidence can also be incomplete, malformed, stale, or untrusted. Those are not interchangeable states, and none may be painted green.</p>
+      <div aria-label="Evidence states">
+        <span class="state pass">Passed</span><span class="state fail">Failed</span><span class="state block">Blocked</span><span class="state">Not yet run</span><span class="state">Incomplete</span><span class="state">Invalid</span><span class="state">Untrusted</span>
+      </div>
+      <p class="callout">A pass is evidence about an exact candidate under a declared profile. It is not permission to merge, publish, release, or deploy.</p>
+    </section>
+    <section>
+      <h2>The mechanical course</h2>
+      <p>The dependency badge turns a real, explicit graph into a readable metaphor: each stage is a machine in the course, and the knight's progress reflects validated stage evidence. Stable stage identity, deterministic rendering, accessible labels, and reduced-motion behavior matter more than spectacle. The SVG is a projection of a validated snapshot; it never computes a verdict or runs a probe.</p>
+      <p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/blob/development/docs/BADGE_SPEC.md">Read the badge contract</a> · <a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/pull/5">Inspect the dependency-machine implementation PR</a></p>
+    </section>
+    <section>
+      <h2>What is proven—and what is not</h2>
+      <p>The repository contains deterministic campaign/evaluator contracts, report-integrity and receipt-verification work, and a GUI.SVG-backed dependency-machine projection with contract tests. The dependency-machine PR remains a draft; its passing exact-head checks do not make it merged or released.</p>
+      <p>Production candidate execution remains disabled pending independently qualified host isolation, resource enforcement, process-tree termination, cleanup verification, authenticated receipts, and trust onboarding. The Warlords and SURPS integrations must be described according to their actual fixture/runtime evidence, not as completed candidate campaigns.</p>
+      <p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/issues">Open issues and active work</a> · <a href="https://github.com/TrentBest/TheSingularityWorkshop.CiAi">CiAi</a> · <a href="https://github.com/TrentBest/StoryBuilder">StoryBuilder</a></p>
+    </section>
+  </main>
+  <footer><div class="wrap">Gauntlet is one capability in The Singularity Workshop. This page is an introduction; source, tests, workflow runs, and exact evidence remain authoritative. Site content is built from the repository's development branch.</div></footer>
+</body>
+</html>
