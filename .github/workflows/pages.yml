@@ -1,13 +1,19 @@
 name: Gauntlet Pages
 
 on:
+  pull_request:
+    branches: [development]
+    paths:
+      - 'site/**'
+      - 'scripts/validate_pages.py'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: gauntlet-pages
+  group: gauntlet-pages-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -40,6 +46,7 @@ jobs:
           path: site
 
   deploy:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development'
     needs: build
     permissions:
       pages: write
