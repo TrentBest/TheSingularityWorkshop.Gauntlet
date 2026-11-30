@@ -1,6 +1,12 @@
 name: Gauntlet Pages
 
 on:
+  push:
+    branches: [development]
+    paths:
+      - 'site/**'
+      - 'scripts/validate_pages.py'
+      - '.github/workflows/pages.yml'
   pull_request:
     branches: [development]
     paths:
