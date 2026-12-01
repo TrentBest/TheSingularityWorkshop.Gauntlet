@@ -84,57 +84,36 @@
     </section>
     <section id="latest-evidence">
       <h2>Latest exact-head observations</h2>
-      <p>Commit <code>7026063ddb97821beccc49e3de85c14b3b224df7</code> updated this evidence ledger.
-        Its Pages workflow passed the site build and artifact handoff; deployment remained skipped.
-        Sith Policy independently evaluated the same revision and found four branches, so the exact-two-branch policy is currently non-compliant.</p>
-      <div class="grid">
-        <article class="card">
-          <h3>Pages build · run #2</h3>
-          <p><span class="state pass">Passed</span> <span class="state block">Deploy skipped</span></p>
-          <p class="muted">Validation, Pages configuration, and static artifact upload succeeded. No deployment was requested or performed.</p>
-          <p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/46350012474">Inspect exact workflow run</a></p>
-        </article>
-        <article class="card">
-          <h3>Sith Policy · run #383</h3>
-          <p><span class="state fail">Non-compliant</span></p>
-          <p class="muted">The workflow observed four branches: development, master, feature/dependency-machine-badge, and feature/warlords-campaign-adapter. The policy requires exactly development and master. Branch cleanup remains owner-controlled.</p>
-          <p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/46350012203">Inspect exact workflow run</a></p>
-        </article>
-      </div>
-      <p class="callout">These checks are scoped to this exact commit and run. A successful Pages build is not a deployment, and neither result proves candidate-controlled execution is safe.</p>
-    </section>
-    <section id="evidence">
-      <h2>Earlier evidence ledger · eeba952</h2>
-      <p>The following checks were observed on the same development push at commit
-        <code>eeba95245f122a90c8e4e97ffacd1cdd113cd2e4</code>. These are CI observations,
-        not a release decision and not evidence that candidate-controlled execution is safe.</p>
+      <p>Commit <code>5a8281bb7ec2e4f90b01dd54721f309a02fce610</code> is the exact revision
+        represented by this observation set. Pages build, core contracts, and GUI.SVG badge contracts passed.
+        Deployment remained skipped. Sith Policy independently evaluated the same revision and found four
+        branches, so the exact-two-branch policy is currently non-compliant.</p>
       <div class="grid">
         <article class="card">
           <h3>Pages build</h3>
-          <p><span class="state pass">Passed</span></p>
-          <p class="muted">Static-site validation, Pages configuration, and artifact upload succeeded. Deployment was skipped by the default-off gate.</p>
-          <p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/46346968764">Inspect exact workflow run</a></p>
+          <p><span class="state pass">Passed</span> <span class="state block">Deploy skipped</span></p>
+          <p class="muted">Validation, Pages configuration, and static artifact upload succeeded. No deployment was requested or performed.</p>
+          <p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/46352223242">Inspect exact workflow run</a></p>
         </article>
         <article class="card">
           <h3>Core contracts</h3>
           <p><span class="state pass">Passed</span></p>
-          <p class="muted">The core contract workflow completed successfully for this push.</p>
-          <p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/46346968418">Inspect exact workflow run</a></p>
+          <p class="muted">The core contract workflow completed successfully for this exact revision.</p>
+          <p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/46352223065">Inspect exact workflow run</a></p>
         </article>
         <article class="card">
           <h3>GUI.SVG badge contracts</h3>
           <p><span class="state pass">Passed</span></p>
-          <p class="muted">The badge contract workflow completed successfully for this push.</p>
-          <p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/46346968359">Inspect exact workflow run</a></p>
+          <p class="muted">The badge contract workflow completed successfully for this exact revision.</p>
+          <p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/46352223000">Inspect exact workflow run</a></p>
         </article>
         <article class="card">
           <h3>Sith Policy</h3>
-          <p><span class="state fail">Failed</span></p>
-          <p class="muted">The check did not produce a reliable branch-inventory diagnostic. An independent branch listing observed four branches; the policy requires exactly development and master. Branch cleanup remains owner-controlled.</p>
-          <p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/46346968378">Inspect exact workflow run</a></p>
+          <p><span class="state fail">Non-compliant</span></p>
+          <p class="muted">The workflow observed four branches: development, master, feature/dependency-machine-badge, and feature/warlords-campaign-adapter. The policy requires exactly development and master. Branch cleanup remains owner-controlled.</p>
+          <p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/46352223015">Inspect exact workflow run</a></p>
         </article>
-      </div>
-      <p class="callout">A workflow result is scoped to its exact commit and run. It does not imply that every repository contract, integration, or production safety gate has passed.</p>
+      </div>      <p class="callout">A workflow result is scoped to its exact commit and run. It does not imply that every repository contract, integration, or production safety gate has passed.</p>
     </section>
     <section>
       <h2>What is proven—and what is not</h2>
