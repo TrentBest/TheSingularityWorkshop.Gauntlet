@@ -51,7 +51,7 @@ This is a proposed fixture contract, not an implemented adapter. The SURPS profi
 
 ## Admission next step
 
-Submit the repository enrollment through the [SURPS participation issue template](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/development/.github/ISSUE_TEMPLATE/surps-repository-participation.yml). SURPS must independently verify the manifest and catalogue, then record the exact development-branch file URLs, blob SHAs, verification date, and reviewer in its registry before Gauntlet can be represented as Active.
+The enrollment request is open in [SURPS issue #16](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/16), using the [SURPS participation issue template](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/development/.github/ISSUE_TEMPLATE/surps-repository-participation.yml). SURPS must independently verify the manifest and catalogue, then record the exact development-branch file URLs, blob SHAs, verification date, and reviewer in its registry before Gauntlet can be represented as Active.
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
