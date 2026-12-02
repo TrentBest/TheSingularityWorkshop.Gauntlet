@@ -1,12 +1,13 @@
 # SURPS participation and conformance boundary
 
-**Admission state:** candidate declaration on `development`; not yet an active SURPS participant. The SURPS registry remains authoritative for admission.
+**Admission state:** draft declaration on `development`; not yet an active SURPS participant. The SURPS registry remains authoritative for admission.
 
 Gauntlet is a contributor to SURPS enrollment and conformance workflows. It does not own SURPS ontology, CORE rules, book identity, LOD semantics, domain rules, or runtime composition.
 
 ## Local declaration
 
 - Machine-readable declaration: [`.surps/participation.json`](../.surps/participation.json)
+- Generated README badge: [`docs/assets/badges/surps-participation.svg`](assets/badges/surps-participation.svg), maintained by [`scripts/generate_surps_badge.py`](../scripts/generate_surps_badge.py) and the [SURPS enrollment workflow](../.github/workflows/surps-enrollment.yml).
 - Human-readable catalogue: [`docs/books/index.md`](books/index.md)
 - Canonical participation standard: [SURPS repository participation](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/development/docs/repository-participation.md)
 - Canonical living-book standard: [SURPS Living Rulebook and Experience Standard](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/development/docs/living-rulebook-standard.md)
