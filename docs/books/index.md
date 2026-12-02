@@ -1,6 +1,6 @@
 # Gauntlet SURPS participation catalogue
 
-**Participation state:** candidate declaration; not yet admitted as an active SURPS participant.
+**Participation state:** draft declaration; not yet admitted as an active SURPS participant.
 
 Gauntlet is a conformance and evidence contributor, not a sourcebook-owning domain repository. It currently declares no SURPS-owned books. Its role is to enroll explicitly selected books into bounded proving campaigns and produce evidence about declared contracts without taking ownership of rule semantics or provider behavior.
 
