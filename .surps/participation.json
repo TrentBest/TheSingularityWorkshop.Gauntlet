@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "repository": "TrentBest/TheSingularityWorkshop.Gauntlet",
+  "domain": "Adversarial conformance and evidence",
+  "participationStatus": "candidate",
+  "contributionType": [
+    "campaign-conformance",
+    "selected-book-enrollment",
+    "evidence-proving"
+  ],
+  "contributionSummary": "Owns selected-book enrollment, bounded campaign and probe definitions, conformance evaluation, findings, and provenance-bound evidence for participating Workshop repositories. SURPS remains authoritative for shared ontology, CORE rules, rulebook identity, LOD semantics, and composition; domain repositories retain their rule and provider behavior. Gauntlet does not create a competing book registry, execute candidate-supplied code without qualified host isolation, or authorize merge, publication, release, or deployment.",
+  "cataloguePath": "docs/books/index.md",
+  "books": [],
+  "rulebookCoordination": {
+    "authorityRepository": "TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem",
+    "authorityBranch": "development",
+    "masterBacklogPath": ".surps/rulebook-backlog.json",
+    "masterMapPath": "docs/rulebook-backlog/index.md",
+    "participationContractPath": "docs/SURPS_PARTICIPATION.md",
+    "ownershipClaimTemplate": "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/development/.github/ISSUE_TEMPLATE/rulebook-owner-sign-in.yml",
+    "repositoryEnrollmentTemplate": "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/development/.github/ISSUE_TEMPLATE/surps-repository-participation.yml",
+    "policy": "Gauntlet is a contributor to SURPS participation and conformance workflows, not an owner of SURPS rulebooks. It consumes SURPS declarations and domain-owned behavior without duplicating them or introducing an undeclared runtime dependency.",
+    "canonicalParticipationStandardPath": "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/development/docs/repository-participation.md"
+  }
+}
