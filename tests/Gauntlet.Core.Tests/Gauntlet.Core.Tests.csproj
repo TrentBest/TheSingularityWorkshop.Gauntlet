@@ -12,6 +12,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Fixtures/surps-core-spying.profile.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../docs/schemas/surps-conformance-profile-v1.schema.json" Link="Fixtures/surps-conformance-profile-v1.schema.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/Gauntlet.Core/Gauntlet.Core.csproj" />
