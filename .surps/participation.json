@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "repository": "TrentBest/TheSingularityWorkshop.Gauntlet",
-  "domain": "Adversarial conformance and evidence",
-  "participationStatus": "candidate",
+  "domain": "Conformance",
+  "participationStatus": "draft",
   "contributionType": [
     "campaign-conformance",
     "selected-book-enrollment",
     "evidence-proving"
   ],
-  "contributionSummary": "Owns selected-book enrollment, bounded campaign and probe definitions, conformance evaluation, findings, and provenance-bound evidence for participating Workshop repositories. SURPS remains authoritative for shared ontology, CORE rules, rulebook identity, LOD semantics, and composition; domain repositories retain their rule and provider behavior. Gauntlet does not create a competing book registry, execute candidate-supplied code without qualified host isolation, or authorize merge, publication, release, or deployment.",
+  "contributionSummary": "Contributes selected-book enrollment, bounded campaign and probe definitions, conformance evaluation, findings, and provenance-bound evidence for participating Workshop repositories. SURPS remains authoritative for shared ontology, CORE rules, rulebook identity, LOD semantics, and composition; domain repositories retain their rule and provider behavior. Gauntlet does not create a competing book registry, execute candidate-supplied code without qualified host isolation, or authorize merge, publication, release, or deployment.",
   "cataloguePath": "docs/books/index.md",
   "books": [],
   "rulebookCoordination": {
