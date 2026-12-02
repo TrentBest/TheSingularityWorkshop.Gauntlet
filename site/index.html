@@ -239,23 +239,22 @@
     <section class="section" id="latest-evidence">
       <div class="wrap">
         <div class="section-head">
-          <h2>Latest verified engineering evidence</h2>
-          <p>These workflow observations are tied to one exact source revision. They describe repository checks—not candidate execution, a release decision, or a live deployment.</p>
+          <h2>Exact-revision evidence snapshot</h2>
+          <p>Each result is tied to one immutable source revision. These are repository checks—not candidate execution, a release decision, or a live deployment.</p>
         </div>
         <div class="ledger">
           <div class="ledger-head">
-            <div><strong>Revision c025702</strong><p>Exact commit: c025702794e8f8ec5fecad70efcec50368cddb06</p></div>
-            <a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/commit/c025702794e8f8ec5fecad70efcec50368cddb06">Inspect source revision ↗</a>
+            <div><strong>Revision 2bfb15c</strong><p>Exact commit: 2bfb15cd5f4095b42af7ae8c22dfb214f8e9a901</p></div>
+            <a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/commit/2bfb15cd5f4095b42af7ae8c22dfb214f8e9a901">Inspect source revision ↗</a>
           </div>
           <div class="ledger-grid">
-            <article class="ledger-item"><h3>Pages build</h3><p><span class="pill warn">Not run for this revision</span></p><p>The latest Pages build is from an earlier site revision; it succeeded as a static build and skipped deployment. The path filter correctly did not run Pages for this enrollment-only commit.</p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/46820917209">Inspect earlier build ↗</a></article>
-            <article class="ledger-item"><h3>Core contracts</h3><p><span class="pill good">Passed</span></p><p>Core contract workflow succeeded for this exact revision.</p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/46821045248">Inspect workflow run ↗</a></article>
-            <article class="ledger-item"><h3>GUI.SVG badge contracts</h3><p><span class="pill good">Passed</span></p><p>Render-and-verify workflow succeeded for this exact revision.</p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/46821045195">Inspect workflow run ↗</a></article>
-            <article class="ledger-item"><h3>SURPS enrollment</h3><p><span class="pill good">Passed</span></p><p>Development-branch badge generation and committed output succeeded; the PR-only validation job was correctly skipped for this push event.</p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/46821045302">Inspect workflow run ↗</a></article>
-            <article class="ledger-item"><h3>Sith Policy</h3><p><span class="pill bad">Non-compliant</span></p><p>Four branches remain; policy requires exactly development and master. Branch cleanup is owner-controlled.</p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/46821045185">Inspect workflow run ↗</a></article>
+            <article class="ledger-item"><h3>Pages build</h3><p><span class="pill good">Build passed</span></p><p>Static site validation and artifact upload succeeded. The separate deployment job was skipped by design.</p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/46827368410">Inspect workflow run ↗</a></article>
+            <article class="ledger-item"><h3>Core contracts</h3><p><span class="pill good">Passed</span></p><p>Core contract workflow succeeded for this exact revision.</p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/46827367944">Inspect workflow run ↗</a></article>
+            <article class="ledger-item"><h3>GUI.SVG badge contracts</h3><p><span class="pill good">Passed</span></p><p>Render-and-verify workflow succeeded for this exact revision.</p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/46827368187">Inspect workflow run ↗</a></article>
+            <article class="ledger-item"><h3>Sith Policy</h3><p><span class="pill bad">Non-compliant</span></p><p>Four branches remain; policy requires exactly development and master. Branch cleanup is owner-controlled.</p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/46827368089">Inspect workflow run ↗</a></article>
           </div>
         </div>
-        <p class="callout">For c025702, core contracts, GUI.SVG badge contracts, and SURPS enrollment passed. Sith Policy remains non-compliant because four branches exist. The earlier Pages build succeeded but its deploy job was skipped; this revision has not been Pages-built or deployed. No live site deployment is claimed here.</p>
+        <p class="callout">For 2bfb15c, Pages build, core contracts, and GUI.SVG badge contracts passed. Sith Policy remains non-compliant because four branches exist. The Pages deploy job was skipped; no live site deployment is claimed here.</p>
       </div>
     </section>
 
