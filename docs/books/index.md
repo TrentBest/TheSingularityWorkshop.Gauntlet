@@ -19,3 +19,6 @@ Gauntlet is a conformance and evidence contributor, not a sourcebook-owning doma
 - [SURPS master rulebook map](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/development/docs/rulebook-backlog/index.md) — canonical cross-repository book index.
 
 No book is claimed or duplicated by this catalogue.
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
