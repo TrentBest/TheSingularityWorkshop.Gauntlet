@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 184" role="img" aria-labelledby="title desc">
+<title id="title">CONFORMANCE · SURPS PARTICIPANT</title>
+<desc id="desc">Contributes selected-book enrollment, bounded campaign and probe definitions, conformance evaluation, findings, and provenance-bound evidence for participating Workshop repositories. SURPS remains authoritative for shared ontology, CORE rules, rulebook identity, LOD semantics, and composition; domain repositories retain their rule and provider behavior. Gauntlet does not create a competing book registry, execute candidate-supplied code without qualified host isolation, or authorize merge, publication, release, or deployment. 0 declared book outputs.</desc>
+<defs><linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#182536"/><stop offset="1" stop-color="#101820"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8bd5ca"/><stop offset="1" stop-color="#78a9d4"/></linearGradient></defs>
+<rect x="2" y="2" width="1416" height="180" rx="18" fill="url(#panel)" stroke="#577082" stroke-width="2"/>
+<rect x="18" y="18" width="8" height="148" rx="4" fill="url(#accent)"/>
+<text x="48" y="51" fill="#f2f6f8" font-family="Segoe UI,Arial,sans-serif" font-size="29" font-weight="700" letter-spacing="1.4">CONFORMANCE · SURPS PARTICIPANT</text>
+<text x="49" y="79" fill="#a9c2d0" font-family="Segoe UI,Arial,sans-serif" font-size="15" letter-spacing="1.1">CONTRIBUTOR · PARTICIPANT DRAFT</text>
+<text x="48" y="130" fill="#f1f5f7" font-family="Segoe UI,Arial,sans-serif" font-size="16">campaign-conformance, selected-book-enrollment, evidence-proving</text>
+</svg>
