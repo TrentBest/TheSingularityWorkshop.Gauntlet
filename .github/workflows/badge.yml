@@ -84,7 +84,7 @@ jobs:
           for stage in data["stages"]:
               stage["upstreamStageIds"].reverse()
           Path("artifacts/parallel-join-reordered.json").write_text(
-              json.dumps(data, separators=(",", ":")) + "\\n", encoding="utf-8")
+              json.dumps(data, separators=(",", ":")) + "\n", encoding="utf-8")
           PY
           dotnet run --no-build --project "$machine" --configuration Release -- --input artifacts/parallel-join-reordered.json --output artifacts/dependency-machine-failed-reordered.svg
           cmp artifacts/dependency-machine-failed.svg artifacts/dependency-machine-failed-reordered.svg
