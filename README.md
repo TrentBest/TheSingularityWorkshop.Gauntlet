@@ -11,7 +11,10 @@
 [![SURPS participation and sourcebooks](docs/assets/badges/surps-participation.svg)](docs/books/index.md)
 <!-- SURPS:PARTICIPATION:END -->
 
+[![Pages artifact](https://img.shields.io/github/actions/workflow/status/TrentBest/TheSingularityWorkshop.Gauntlet/pages.yml?branch=development&style=flat-square&logo=githubactions&label=Pages%20artifact)](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/workflows/pages.yml)
 [![Sith Policy](assets/sith-policy.svg)](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/workflows/sith-policy.yml)
+
+**Pages governance:** pushes and pull requests build and validate the proving-ground artifact; publication requires a manual `deploy=true` dispatch on `development`. The artifact includes exact source provenance and CiAi repository/progress declarations. See the [Pages experience contract](docs/PAGES_EXPERIENCE.md).
 [![GUI.SVG badge contracts](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/workflows/badge.yml/badge.svg?branch=development)](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/workflows/badge.yml)
 [![Core contracts](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/workflows/core.yml/badge.svg?branch=development)](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/workflows/core.yml)
 
