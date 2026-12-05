@@ -46,6 +46,9 @@ jobs:
       - name: Restore and build the GUI.SVG-backed badge generator
         run: dotnet build TheSingularityWorkshop.Gauntlet/samples/GauntletBadge/GauntletBadge.csproj --configuration Release
 
+      - name: Build the dependency-machine renderer
+        run: dotnet build TheSingularityWorkshop.Gauntlet/samples/DependencyMachineBadge/DependencyMachineBadge.csproj --configuration Release
+
       - name: Render all badge states through GUI.SVG
         shell: bash
         run: |
@@ -60,9 +63,38 @@ jobs:
       - name: Verify generated badge contracts
         run: python3 TheSingularityWorkshop.Gauntlet/scripts/verify-badge-fixtures.py artifacts
 
+      - name: Render and verify dependency-machine preview states
+        shell: bash
+        run: |
+          set -euo pipefail
+          machine=TheSingularityWorkshop.Gauntlet/samples/DependencyMachineBadge/DependencyMachineBadge.csproj
+          fixtures=TheSingularityWorkshop.Gauntlet/samples/DependencyMachineBadge/fixtures
+          dotnet run --no-build --project "$machine" --configuration Release -- --input "$fixtures/parallel-join.json" --output artifacts/dependency-machine-failed.svg
+          dotnet run --no-build --project "$machine" --configuration Release -- --input "$fixtures/all-passed.json" --output artifacts/dependency-machine-passed.svg
+          python3 TheSingularityWorkshop.Gauntlet/scripts/generate-dependency-machine-state-fixtures.py "$fixtures/parallel-join.json" artifacts
+          for state in incomplete invalid untrusted; do
+            dotnet run --no-build --project "$machine" --configuration Release -- --input "artifacts/dependency-machine-$state.json" --output "artifacts/dependency-machine-$state.svg"
+          done
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          source = Path("TheSingularityWorkshop.Gauntlet/samples/DependencyMachineBadge/fixtures/parallel-join.json")
+          data = json.loads(source.read_text(encoding="utf-8"))
+          data["stages"].reverse()
+          for stage in data["stages"]:
+              stage["upstreamStageIds"].reverse()
+          Path("artifacts/parallel-join-reordered.json").write_text(
+              json.dumps(data, separators=(",", ":")) + "\\n", encoding="utf-8")
+          PY
+          dotnet run --no-build --project "$machine" --configuration Release -- --input artifacts/parallel-join-reordered.json --output artifacts/dependency-machine-failed-reordered.svg
+          cmp artifacts/dependency-machine-failed.svg artifacts/dependency-machine-failed-reordered.svg
+          for state in failed passed incomplete invalid untrusted; do
+            python3 TheSingularityWorkshop.Gauntlet/scripts/verify-dependency-machine-fixture.py "artifacts/dependency-machine-$state.svg" "$state"
+          done
+
       - name: Upload generated GUI.SVG badge fixtures
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: gauntlet-gui-svg-badge-fixtures
-          path: artifacts/gauntlet-*.svg
+          path: artifacts/*.svg
           if-no-files-found: error
