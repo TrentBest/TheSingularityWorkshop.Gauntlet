@@ -7,6 +7,8 @@ on:
       - 'site/**'
       - 'scripts/validate_pages.py'
       - '.ciai/**'
+      - '.ciai/repository.json'
+      - '.ciai/progress.json'
       - '.github/workflows/pages.yml'
   pull_request:
     branches: [development]
