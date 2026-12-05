@@ -6,6 +6,7 @@ on:
     paths:
       - 'site/**'
       - 'scripts/validate_pages.py'
+      - '.ciai/**'
       - '.github/workflows/pages.yml'
   pull_request:
     branches: [development]
@@ -33,8 +34,7 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
-      pages: write
-      id-token: write
+      pages: read
     steps:
       - name: Check out Gauntlet
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -49,18 +49,88 @@ jobs:
       - name: Validate static Pages site
         run: python scripts/validate_pages.py
 
+      - name: Assemble artifact with source provenance and CiAi declarations
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+          SOURCE_REF: ${{ github.ref }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          SERVER_URL: ${{ github.server_url }}
+          REPOSITORY: ${{ github.repository }}
+          WORKFLOW: ${{ github.workflow }}
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site
+          cp -R site/. _site/
+          cp .ciai/repository.json _site/repository.json
+          cp .ciai/progress.json _site/progress.json
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          record = {
+              "schema": "gauntlet.pages-build.v1",
+              "repository": os.environ["REPOSITORY"],
+              "sourceRef": os.environ["SOURCE_REF"],
+              "sourceSha": os.environ["SOURCE_SHA"],
+              "workflow": os.environ["WORKFLOW"],
+              "runId": os.environ["RUN_ID"],
+              "runAttempt": int(os.environ["RUN_ATTEMPT"]),
+              "runUrl": f'{os.environ["SERVER_URL"]}/{os.environ["REPOSITORY"]}/actions/runs/{os.environ["RUN_ID"]}',
+              "artifactKind": "static-adversarial-evaluation-experience"
+          }
+          Path("_site/build.json").write_text(json.dumps(record, indent=2) + chr(10), encoding="utf-8")
+          PY
+          test -s _site/index.html
+          test -s _site/build.json
+          test -s _site/repository.json
+          test -s _site/progress.json
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
 
       - name: Upload static site
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
-          path: site
+          path: _site
+
+  ciai-repository-contract:
+    name: Validate CiAi repository manifest
+    uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/ciai-repository.yml@1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf
+    with:
+      ciai-ref: 1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf
+
+  ciai-progress-contract:
+    name: Validate CiAi progress declaration
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Check out Gauntlet source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Check out pinned CiAi validator
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: TrentBest/TheSingularityWorkshop.CiAi
+          ref: 1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf
+          path: .ciai-tool
+          submodules: recursive
+          persist-credentials: false
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
+        with:
+          dotnet-version: 10.0.x
+      - name: Validate declared workstream weights and assessment states
+        run: dotnet run --project .ciai-tool/tools/CiAi.Repository -- --check-progress
 
   deploy:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy == true
-    needs: build
+    needs: [build, ciai-repository-contract, ciai-progress-contract]
     permissions:
       pages: write
       id-token: write
-    uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/deploy-pages.yml@5083c452b555d7645dd0c8ab01d76008026da436
+    uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/deploy-pages.yml@1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf
