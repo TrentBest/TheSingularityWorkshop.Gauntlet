@@ -17,7 +17,7 @@
   "dependencies": [
     {
       "repository": "TrentBest/TheSingularityWorkshop.CiAi",
-      "capability": "pinned Pages artifact deployer and repository/progress contract validation"
+      "capability": "pinned Pages deployer and contract validator"
     }
   ],
   "extensions": [],
