@@ -1,0 +1,57 @@
+{
+  "schema": "ciai.progress.v1",
+  "repository": "TrentBest/TheSingularityWorkshop.Gauntlet",
+  "title": "Gauntlet adversarial proving ground",
+  "updatedUtc": "2026-12-05T03:30:00.000Z",
+  "method": "weighted-workstreams-v1",
+  "workstreams": [
+    {
+      "id": "trial-contracts",
+      "label": "Bounded trial definitions, inputs, and expected outcomes",
+      "weight": 20,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    },
+    {
+      "id": "evaluation-engine",
+      "label": "Adversarial evaluation, scoring, and failure classification",
+      "weight": 20,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    },
+    {
+      "id": "reproducibility",
+      "label": "Exact revision, deterministic replay, and provenance-bound findings",
+      "weight": 20,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    },
+    {
+      "id": "evidence-integration",
+      "label": "CI evidence intake, artifact inspection, and policy boundaries",
+      "weight": 15,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    },
+    {
+      "id": "visitor-experience",
+      "label": "Immersive proving-ground Pages experience and trial navigation",
+      "weight": 15,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    },
+    {
+      "id": "governance",
+      "label": "Human authorization, publication gates, and repository hygiene",
+      "weight": 10,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    }
+  ]
+}
