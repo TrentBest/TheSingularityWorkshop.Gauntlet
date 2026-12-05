@@ -1,0 +1,36 @@
+{
+  "schema": "ciai.repository.v2",
+  "repository": "TrentBest/TheSingularityWorkshop.Gauntlet",
+  "observerProfile": null,
+  "badges": [
+    {
+      "id": "pages",
+      "label": "GitHub Pages",
+      "workflowFile": "pages.yml"
+    },
+    {
+      "id": "sith-policy",
+      "label": "Sith Policy",
+      "workflowFile": "sith-policy.yml"
+    }
+  ],
+  "dependencies": [
+    {
+      "repository": "TrentBest/TheSingularityWorkshop.CiAi",
+      "capability": "pinned Pages artifact deployer and repository/progress contract validation"
+    }
+  ],
+  "extensions": [],
+  "relationships": [
+    {
+      "relationshipId": "gauntlet-ciai-pages",
+      "contractVersion": 1,
+      "kind": "BuildDependency",
+      "sourceRepository": "TrentBest/TheSingularityWorkshop.Gauntlet",
+      "targetRepository": "TrentBest/TheSingularityWorkshop.CiAi",
+      "artifactKind": "pinned-pages-artifact-deployer-and-repository-validator",
+      "authorityRepository": "TrentBest/TheSingularityWorkshop.CiAi"
+    }
+  ],
+  "adp": null
+}
