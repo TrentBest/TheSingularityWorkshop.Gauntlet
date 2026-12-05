@@ -11,6 +11,12 @@ on:
       - "scripts/verify-dependency-machine-fixture.py"
       - "site/**"
   workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Deploy the validated site through CiAi (requires explicit authorization)"
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -25,6 +31,7 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
+      pages: write
     steps:
       - name: Check out Gauntlet
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -66,3 +73,11 @@ jobs:
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
           path: _site
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy == true
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/deploy-pages.yml@5083c452b555d7645dd0c8ab01d76008026da436
