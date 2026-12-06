@@ -21,7 +21,7 @@ states = {
 
 for name, (status, evidence_state) in states.items():
     fixture = deepcopy(source)
-    fixture["snapshotId"] = f"preview-fixture-{name}-v2"
+    fixture["snapshotId"] = f"preview-fixture-{name}-v1"
     fixture["pipelineAttemptId"] = f"preview-only-{name}"
 
     for stage in fixture["stages"]:
