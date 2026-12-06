@@ -45,6 +45,17 @@ CiAi's `CiWorkflowEvidencePacket` is the exact-run envelope for workflow observa
 
 In particular, the host must not set workflow-definition trust from a workflow-supplied boolean. CiAi's protected workflow-definition policy and independent provider retrieval remain authoritative. Durable packet reload must re-evaluate trust rather than trusting a serialized decision.
 
+## Existing CiAi implementation mapped to this handoff
+
+The current CiAi development branch already supplies several of the independent inputs above. They are complementary contracts, not one combined Gauntlet acceptance object:
+
+- `CiWorkflowEvidencePacketV2` (`ciai.workflow-evidence.v2`) wraps the exact-run v1 packet with the required-check identities registered by the trusted host. It preserves explicit missing and ambiguous required jobs. Its completeness/success properties are useful evidence facts, but a reloaded packet must still have workflow-definition trust re-evaluated by the host.
+- `GitHubActionsWorkflowEvidenceCollector` independently retrieves the workflow definition and attempt-specific job log archive. It hashes both evidence sources and derives the tested checkout SHA from the recorded checkout log rather than assuming that the workflow run's head SHA is the tested checkout.
+- `ArtifactManifest` binds a provider-published artifact to repository, source SHA, artifact identity/version, digest, media type, size, retrieval URI, expiry, and optional provider run identity. `ArtifactReceiptAcknowledgement.VerifyAgainst` checks the consumer receipt against that manifest. This correlation is not, by itself, proof of a cryptographic issuer signature or a Gauntlet host receipt.
+- `FileArtifactReceiptLedger` and the v2 workflow-evidence outbox provide local durable receipt/delivery and deduplication mechanisms. They are not a remote multi-repository evidence collector.
+
+These existing contracts give the adapter exact provider-run/job evidence, tested-checkout identity, and content-addressed artifact/receipt facts. The remaining integration work is a deliberate composition step: retrieve the exact Gauntlet report and qualified host receipt, independently validate their profile/candidate/attempt bindings, and only then construct the Gauntlet stage snapshot consumed by the read-only projection. No existing CiAi packet or artifact receipt should be relabeled as a Gauntlet report, host isolation attestation, or issuer signature.
+
 ## Stage-state mapping
 
 - `Accepted` evidence validation may be assigned only after CiAi independently validates the exact report and all required receipt/provenance bindings.
