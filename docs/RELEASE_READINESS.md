@@ -5,12 +5,24 @@
 **Current release state:** `NOT READY`  
 **Final owner review:** `NOT REQUESTED`  
 **Publication authorization:** `NOT GRANTED`  
-**Last reviewed:** 2026-11-23
+**Last reviewed:** 2026-12-06
 
 > [!IMPORTANT]
 > Completing this checklist does not authorize a merge, NuGet publication, GitHub release, deployment, or any other privileged action. The owner must review the exact release candidate and explicitly authorize publication. No automation, passing test, badge, score, or agent may infer that authorization.
 
-## Current readiness snapshot — 2026-11-23
+## Current readiness snapshot — 2026-12-06
+
+**Engineering progress:** The .NET 10 core/security contracts, strict version-1 host-receipt wire contract, bounded RFC 8785 signature-payload builder, ES256 verifier, and immutable process-local trust snapshot remain implemented. The dependency-machine initial schema-v1 graph contract, deterministic evaluator, canonical integrity digest, read-only projection, GUI.SVG chamber, deterministic preview fixtures, and Pages validation are implemented on draft PR #8. The schema-v1 serializer is a distinct deterministic encoding and is not RFC 8785 JCS. CiAi's current `development` branch provides exact-run workflow evidence packets (including the v2 required-check envelope), independent workflow-definition/job-log collection, artifact manifests, and local receipt/outbox mechanisms; the Gauntlet-specific report/host-receipt composition and production provider adapter are not implemented.
+
+**Repository hygiene:** The branch inventory is exactly `development`, `master`, and `feature/dependency-machine-integration`. Obsolete draft PRs #3 and #5 were explicitly closed without merging, and their feature branches have been deleted. PR #8 remains open and draft against `development`. No branch deletion, merge, release, package publication, or Pages deployment was performed by this work.
+
+**Exact-head validation:** PR #8 head `2217f33be034592252a46c1d9e2853b7a5aa76c4` passed the Core Contracts workflow [#397](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/47689962761), GUI.SVG Badge Contracts workflow [#413](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/47689962775), and Pages workflow [#33](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/47689962969). The Pages deployment job was skipped. Follow-up documentation-only commits corrected the schema-v1 serialization description and mapped the actual CiAi evidence contracts into the handoff document. The resulting current head is `ae9de44e7235ef3cc8acfafcb2fd8425a58fc661`; its Core, GUI.SVG, and Pages workflows are queued/pending and must pass before this head is considered validated.
+
+**Remaining release blockers:** Candidate-controlled execution remains disabled pending a production strong-isolation host and independent OS-level qualification, authenticated host receipts and durable replay protection, provider onboarding and the production CiAi/Gauntlet evidence adapter, adversarial qualification, first-release scope/API/package review, SBOM and clean consumer-install evidence, exact-candidate release dossier, and final owner review/explicit publication authorization. The current PR work is not a release candidate and does not change the repository's `NOT READY` release state.
+
+The detailed 2026-11-23 record below is retained as historical evidence, not as the current branch/PR inventory or latest validation status.
+
+## Historical readiness snapshot — 2026-11-23 (superseded)
 
 **Engineering progress:** The .NET 10 core, strict version-1 receipt JSON contract, bounded RFC 8785 signature-payload builder, ES256 verifier, and immutable process-local trust snapshot remain implemented. The test-only JCS integration passes all six official RFC 8785 JSON vectors, all 23 Appendix B finite-number vectors, and the end-to-end ES256 verification path. The latest recorded `development` verification for the SURPS CORE Spying metadata fixture reports 79/79 core/security tests and 47/47 JCS integration tests passed in [core workflow #298](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/45093816022); the [GUI.SVG badge workflow #314](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/45093816039) also passed, and the dependency audit reported no vulnerable packages. `development` remains the active working line; `master` remains unchanged at `0dda74197b4f7fc3f547dc369737227beb6c22d2`.
 
