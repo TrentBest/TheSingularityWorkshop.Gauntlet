@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "snapshotId": "preview-fixture-all-passed-v1",
-  "snapshotDigest": "sha256:e42cc2b8ddff9d6efb6c8a335d512faf1ca9c46fb175efc18c9cf76963d34c21",
+  "snapshotDigest": "sha256:cdd3e49f1490366ebaccc0fbd60d4138b11e64186f5183bc45952c2d99753339",
   "pipelineAttemptId": "preview-only-all-passed",
   "stages": [
     {
