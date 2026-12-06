@@ -98,7 +98,7 @@ public sealed record DependencyGraphSnapshot
 {
     private IReadOnlyList<DependencyStage> _stages = Array.Empty<DependencyStage>();
 
-    public const int CurrentSchemaVersion = 2;
+    public const int CurrentSchemaVersion = 1;
 
     public DependencyGraphSnapshot(
         int schemaVersion,
