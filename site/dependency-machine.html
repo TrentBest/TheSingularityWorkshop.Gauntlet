@@ -40,9 +40,8 @@
     .hammer:after{content:"";position:absolute;bottom:-2px;left:-7px;width:16px;height:7px;background:#9eacb8;border:1px solid var(--amber)}
     .crusher{width:30px;height:8px;background:#9eacb8;border:1px solid var(--amber);clip-path:polygon(0 0,100% 0,100% 55%,85% 100%,70% 55%,55% 100%,40% 55%,25% 100%,0 55%)}
     .gate{width:25px;height:26px;border:2px solid var(--amber);background:repeating-linear-gradient(90deg,transparent 0 5px,#9eacb8 5px 7px)}
-    .s0{grid-column:1;grid-row:2}.s1{grid-column:2;grid-row:1}.s2{grid-column:3;grid-row:1}.s3{grid-column:2;grid-row:3}.s4{grid-column:3;grid-row:3}.s5{grid-column:4;grid-row:2}.s6{grid-column:4;grid-row:3;transform:translateY(0)}
+    .s0{grid-column:1;grid-row:2}.s1{grid-column:2;grid-row:1}.s2{grid-column:3;grid-row:1}.s3{grid-column:2;grid-row:2}.s4{grid-column:2;grid-row:3}.s5{grid-column:4;grid-row:2}
     .s0 .gear,.s3 .gear,.s4 .gear{animation:turn 18s linear infinite}.s1 .hammer,.s2 .hammer{animation:swing 3.5s ease-in-out infinite alternate}.s5 .gate{animation:gateglow 4s ease-in-out infinite}
-    .s6{border-color:#e4ad5588;background:linear-gradient(155deg,#3c3428,#1a242b)}
     .knight{position:absolute;z-index:2;left:calc(50% - 10px);top:calc(50% - 14px);width:20px;height:27px;opacity:.92;filter:drop-shadow(0 0 9px #e4ad55aa)}
     .knight:before{content:"";position:absolute;top:0;left:6px;width:9px;height:9px;border:1px solid #fff;background:#aebbc4;border-radius:50%}
     .knight:after{content:"";position:absolute;top:10px;left:4px;width:13px;height:15px;background:linear-gradient(90deg,#8b9ba7,#d2dbe0,#70818d);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
@@ -58,7 +57,7 @@
     @keyframes turn{to{transform:rotate(360deg)}}@keyframes swing{from{transform:rotate(-35deg)}to{transform:rotate(35deg)}}@keyframes gateglow{50%{box-shadow:0 0 18px #e4ad5540}}
     @media(prefers-reduced-motion:reduce){.gear,.hammer,.gate{animation:none!important}}
     @media(max-width:1050px){.frame{padding:0 18px}.mast{align-items:start;flex-direction:column}.seal{align-self:start}main{grid-template-columns:1fr 260px}.graph{padding:20px 12px;gap:8px}.stage{min-height:94px;padding:8px 5px}}
-    @media(max-width:700px){.frame{display:block;padding:0 13px}header{height:54px}.nav{gap:10px;font-size:.55rem}.mast{padding:22px 0 15px}main{display:flex;flex-direction:column}.machine{min-height:540px}.graph{min-height:440px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,1fr);padding:18px 10px}.track{display:none}.stage{min-height:88px}.s0{grid-column:1;grid-row:1}.s1{grid-column:2;grid-row:1}.s2{grid-column:2;grid-row:2}.s3{grid-column:1;grid-row:2}.s4{grid-column:1;grid-row:3}.s5{grid-column:2;grid-row:3}.s6{grid-column:1 / -1;grid-row:4;max-width:220px;justify-self:center;width:100%}.side{display:grid;grid-template-columns:1fr 1fr}.side .panel:first-child{grid-column:1/-1}footer{padding:14px 0;gap:10px;flex-wrap:wrap}}
+    @media(max-width:700px){.frame{display:block;padding:0 13px}header{height:54px}.nav{gap:10px;font-size:.55rem}.mast{padding:22px 0 15px}main{display:flex;flex-direction:column}.machine{min-height:540px}.graph{min-height:440px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,1fr);padding:18px 10px}.track{display:none}.stage{min-height:88px}.s0{grid-column:1;grid-row:1}.s1{grid-column:2;grid-row:1}.s2{grid-column:2;grid-row:2}.s3{grid-column:1;grid-row:2}.s4{grid-column:1;grid-row:3}.s5{grid-column:2;grid-row:3}.side{display:grid;grid-template-columns:1fr 1fr}.side .panel:first-child{grid-column:1/-1}footer{padding:14px 0;gap:10px;flex-wrap:wrap}}
   </style>
 </head>
 <body>
@@ -68,7 +67,7 @@
     <nav class="nav" aria-label="Chamber navigation"><a href="index.html">← Proving ground</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/tree/development/docs">Engineering ledger ↗</a></nav>
   </header>
   <section class="mast">
-    <div><div class="eyebrow">Station 04 · Dependency orchestration</div><h1>The dependency<br>machine.</h1><p>One candidate. A pinned graph. Parallel routes that must all clear before a join can move. This chamber is a read-only illustration of the versioned graph contract—not a scheduler and not a live pipeline feed.</p></div>
+    <div><div class="eyebrow">Station 04 · Dependency orchestration</div><h1>The dependency<br>machine.</h1><p>One candidate. A pinned graph. Independent routes that must satisfy their declared prerequisites before a join can move. This chamber is a read-only illustration of the versioned graph contract—not a scheduler and not a live pipeline feed.</p></div>
     <div class="seal">Preview topology · fixture only · not live evidence</div>
   </section>
   <main>
@@ -77,11 +76,8 @@
       <div class="graph">
         <svg class="track" viewBox="0 0 1000 420" preserveAspectRatio="none" role="img" aria-label="Dependency paths: FSM API feeds GUI Core, Physics, and Serialization; GUI Core feeds GUI WPF; GUI WPF and Serialization join at Renderer.">
           <path class="active" d="M120 210 L365 90 L610 90 L860 210"/>
-          <path d="M120 210 L365 330 L610 330 L860 210"/>
-          <path d="M120 210 L365 90"/>
-          <path d="M120 210 L365 330"/>
           <path d="M120 210 L365 210"/>
-          <path d="M610 90 L860 210 M610 330 L860 210"/>
+          <path d="M120 210 L365 330 L860 210"/>
         </svg>
         <article class="stage s0"><div class="apparatus"><div class="gear"></div></div><span class="kind">Foundation</span><b>FSM_API</b><small>Root · no upstream</small></article>
         <article class="stage s1"><div class="apparatus"><div class="hammer"></div></div><span class="kind">Framework</span><b>GUI.Core</b><small>Requires FSM_API</small></article>
@@ -89,7 +85,6 @@
         <article class="stage s3"><div class="apparatus"><div class="gear"></div></div><span class="kind">Parallel branch</span><b>Physics</b><small>Requires FSM_API</small></article>
         <article class="stage s4"><div class="apparatus"><div class="gear"></div></div><span class="kind">Serialization</span><b>FSM_Serialization</b><small>Requires FSM_API</small></article>
         <article class="stage s5"><div class="apparatus"><div class="gate"></div></div><span class="kind">Join · all inputs</span><b>Renderer</b><small>Requires GUI.WPF + Serialization</small></article>
-        <article class="stage s6"><div class="apparatus"><div class="gate"></div></div><span class="kind">Aggregate gate</span><b>Candidate verdict</b><small>Required evidence only</small></article>
         <span class="knight" aria-hidden="true"></span>
       </div>
     </section>
@@ -119,7 +114,7 @@
         <h2>Proving boundary</h2>
         <p>Five preview fixtures are rendered and verified in CI: passed, failed, incomplete, invalid, and untrusted. Input-order reversal must produce byte-identical output.</p>
         <p>Preview fixtures contain no production pipeline evidence. Snapshot digests detect mutation; they are not issuer signatures.</p>
-        <p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/blob/feature/dependency-machine-integration/docs/DEPENDENCY_MACHINE.md">Read the machine contract ↗</a></p>
+        <p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/blob/development/docs/DEPENDENCY_MACHINE.md">Read the machine contract ↗</a></p>
         <p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions">Inspect workflow evidence ↗</a></p>
       </section>
     </aside>
