@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "snapshotId": "preview-fixture-v2",
+  "schemaVersion": 1,
+  "snapshotId": "preview-fixture-v1",
   "snapshotDigest": "sha256:70a53b9952127e4269f497b3a812728a65ed84ed1384bf1b7f9eaf4ad484219e",
   "pipelineAttemptId": "preview-only",
   "stages": [
