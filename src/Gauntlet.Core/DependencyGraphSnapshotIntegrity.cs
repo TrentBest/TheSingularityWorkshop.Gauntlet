@@ -56,6 +56,14 @@ public static class DependencyGraphSnapshotIntegrity
         return JsonSerializer.Serialize(canonical, SerializerOptions);
     }
 
+    /// <summary>Computes the deterministic SHA-256 digest of one exact candidate identity.</summary>
+    public static string ComputeCandidateIdentityDigest(DependencyCandidateIdentity candidate)
+    {
+        ArgumentNullException.ThrowIfNull(candidate);
+        var bytes = Encoding.UTF8.GetBytes(JsonSerializer.Serialize(candidate, SerializerOptions));
+        return "sha256:" + Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
+    }
+
     /// <summary>Computes the deterministic SHA-256 digest over snapshot content, excluding the digest field.</summary>
     public static string ComputeDigest(DependencyGraphSnapshot snapshot)
     {
