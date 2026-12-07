@@ -13,6 +13,18 @@ The visitor experience must distinguish:
 - an exact source revision from a later revision;
 - a verified finding from a proposed test.
 
+## Shared Workshop destination
+
+**One-sentence role:** Gauntlet is the Workshop's adversarial proving ground: it challenges declared behavior with bounded trials and returns reproducible findings, while CiAi independently validates evidence and owns pipeline policy.
+
+StoryBuilder owns the shared narrative canon, chronology, and visitor continuity. Gauntlet owns its domain explanation, trial/evaluation semantics, site implementation, and technical evidence. The public passage is intentionally navigational: a StoryBuilder link does not create a runtime dependency, package relationship, shared data store, or tested integration.
+
+The visitor route follows StoryBuilder's canonical coordination map: Workshop front door → StoryBuilder Archive → domain destinations → Gauntlet proving grounds → CiAi evidence/governance layer → return to the Workshop. Gauntlet's pages provide contextual links to the Workshop front door, StoryBuilder Archive, CiAi, and the repository's own engineering ledger.
+
+The current experience is a responsive proving-ground cockpit with an illustrative chamber and a dedicated dependency-machine chamber. The dependency topology and five rendered state fixtures are deterministic teaching previews, not live telemetry or production pipeline evidence. The shared cinematic sequence, an executable browser experiment, and a full exploration-mode handoff remain planned; do not describe them as implemented. The current experience is therefore a **prototype/partial destination**, not a completed cinematic experience.
+
+Coordination references: [StoryBuilder shared Workshop issue #21](https://github.com/TrentBest/StoryBuilder/issues/21), [Ecosystem Narrative Charter](https://github.com/TrentBest/StoryBuilder/blob/development/docs/ECOSYSTEM_NARRATIVE_CHARTER.md), [Repository Cinematic and Navigation Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md), and [Gauntlet Pages workstream #7](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/issues/7).
+
 ## Build and publication
 
 - Pushes and pull requests targeting `development` validate the static `site/` experience.
