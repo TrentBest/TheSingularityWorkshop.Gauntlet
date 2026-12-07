@@ -47,6 +47,8 @@ public sealed class DependencyGraphReadOnlyProjectionTests
 
         Assert.Equal(DependencyEvidenceState.Accepted, stage.EvidenceValidationState);
         Assert.Equal("profile-a", stage.EvidenceProfileId);
+        Assert.Equal(1, stage.EvidenceProfileVersion);
+        Assert.Equal(Digest, stage.EvidenceProfileDigest);
         Assert.Equal("run-42", stage.EvidenceProviderRunId);
         Assert.Equal(2, stage.EvidenceProviderRunAttempt);
         Assert.Equal("preview-v1", stage.EvidenceGauntletVersion);
@@ -54,6 +56,7 @@ public sealed class DependencyGraphReadOnlyProjectionTests
         Assert.Equal(3, stage.EvidenceGauntletRunAttempt);
         Assert.Equal("github-actions", stage.EvidenceProviderId);
         Assert.Equal(Digest, stage.EvidenceReportDigest);
+        Assert.Equal(Digest, stage.EvidenceBundleDigest);
         Assert.Equal(evidence.CandidateIdentityDigest, stage.EvidenceCandidateIdentityDigest);
         var projectedPropertyNames = stage.GetType().GetProperties().Select(p => p.Name).ToArray();
         Assert.DoesNotContain("EvidenceReference", projectedPropertyNames);
