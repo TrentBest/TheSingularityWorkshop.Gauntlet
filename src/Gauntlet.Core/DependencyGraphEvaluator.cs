@@ -203,7 +203,11 @@ public static class DependencyGraphEvaluator
         !string.IsNullOrWhiteSpace(evidence.ProfileId) &&
         evidence.ProfileVersion > 0 &&
         IsSha256(evidence.ProfileDigest) &&
-        !string.IsNullOrWhiteSpace(evidence.RunId) &&
+        !string.IsNullOrWhiteSpace(evidence.ProviderRunId) &&
+        evidence.ProviderRunAttempt > 0 &&
+        !string.IsNullOrWhiteSpace(evidence.GauntletVersion) &&
+        !string.IsNullOrWhiteSpace(evidence.GauntletRunId) &&
+        evidence.GauntletRunAttempt > 0 &&
         IsSha256(evidence.ReportDigest) &&
         !string.IsNullOrWhiteSpace(evidence.ProviderId) &&
         IsSha256(evidence.EvidenceBundleDigest) &&
