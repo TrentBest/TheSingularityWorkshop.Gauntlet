@@ -103,10 +103,20 @@ public sealed class DependencyGraphEvaluatorTests
         {
             Evidence = valid.Evidence! with { GauntletVersion = null }
         });
+        var missingProviderRunId = Graph(valid with
+        {
+            Evidence = valid.Evidence! with { ProviderRunId = "" }
+        });
+        var missingCampaignRunId = Graph(valid with
+        {
+            Evidence = valid.Evidence! with { GauntletRunId = null }
+        });
 
         Assert.False(DependencyGraphEvaluator.Validate(missingProviderAttempt).IsValid);
         Assert.False(DependencyGraphEvaluator.Validate(missingCampaignAttempt).IsValid);
         Assert.False(DependencyGraphEvaluator.Validate(missingRunnerVersion).IsValid);
+        Assert.False(DependencyGraphEvaluator.Validate(missingProviderRunId).IsValid);
+        Assert.False(DependencyGraphEvaluator.Validate(missingCampaignRunId).IsValid);
     }
 
     [Fact]
