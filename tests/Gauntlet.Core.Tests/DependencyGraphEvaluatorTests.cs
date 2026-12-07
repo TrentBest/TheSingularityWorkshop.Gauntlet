@@ -88,6 +88,28 @@ public sealed class DependencyGraphEvaluatorTests
     }
 
     [Fact]
+    public void Accepted_evidence_requires_distinct_provider_and_campaign_attempt_identities()
+    {
+        var valid = Stage("core", status: DependencyStageStatus.Passed);
+        var missingProviderAttempt = Graph(valid with
+        {
+            Evidence = valid.Evidence! with { ProviderRunAttempt = 0 }
+        });
+        var missingCampaignAttempt = Graph(valid with
+        {
+            Evidence = valid.Evidence! with { GauntletRunAttempt = 0 }
+        });
+        var missingRunnerVersion = Graph(valid with
+        {
+            Evidence = valid.Evidence! with { GauntletVersion = null }
+        });
+
+        Assert.False(DependencyGraphEvaluator.Validate(missingProviderAttempt).IsValid);
+        Assert.False(DependencyGraphEvaluator.Validate(missingCampaignAttempt).IsValid);
+        Assert.False(DependencyGraphEvaluator.Validate(missingRunnerVersion).IsValid);
+    }
+
+    [Fact]
     public void Accepted_evidence_requires_an_evidence_bundle_digest_and_reference()
     {
         var evidence = Stage("core", status: DependencyStageStatus.Passed).Evidence!;
@@ -259,7 +281,7 @@ public sealed class DependencyGraphEvaluatorTests
         var tampered = first with
         {
             Stages = first.Stages.Select(stage => stage.StageId == "a"
-                ? stage with { Status = DependencyStageStatus.Failed, Evidence = new DependencyStageEvidence("standard", 1, Digest, "run-a", Digest, "trusted-provider", DependencyEvidenceState.Accepted, Digest, "https://example.invalid/evidence/run-a", "pipeline-attempt-1", "attempt-a") }
+                ? Stage("a", status: DependencyStageStatus.Failed)
                 : stage).ToArray()
         };
 
