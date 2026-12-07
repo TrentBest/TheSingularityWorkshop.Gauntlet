@@ -40,6 +40,10 @@ for name, (status, evidence_state) in states.items():
 
     for stage in fixture["stages"]:
         if stage["evidence"] is not None:
+            stage["evidence"].setdefault("providerRunAttempt", 1)
+            stage["evidence"].setdefault("gauntletVersion", "preview-v1")
+            stage["evidence"].setdefault("gauntletRunId", f"gauntlet-{stage['stageId']}")
+            stage["evidence"].setdefault("gauntletRunAttempt", 1)
             stage["evidence"]["candidateIdentityDigest"] = candidate_identity_digest(stage["candidate"])
 
     canonical = deepcopy(fixture)
