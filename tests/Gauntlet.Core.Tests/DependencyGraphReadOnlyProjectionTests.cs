@@ -27,19 +27,26 @@ public sealed class DependencyGraphReadOnlyProjectionTests
     [Fact]
     public void Projects_evidence_diagnostics_without_exposing_evidence_reference_or_bundle()
     {
+        var source = Stage("core", status: DependencyStageStatus.Passed);
         var evidence = new DependencyStageEvidence(
             "profile-a", 1, Digest, "run-42", Digest, "github-actions",
             DependencyEvidenceState.Accepted, Digest,
-            "https://example.invalid/private-evidence", "pipeline-attempt-1", "attempt-core");
-        var graph = Graph(Stage("core", status: DependencyStageStatus.Passed) with { Evidence = evidence });
+            "https://example.invalid/private-evidence", "pipeline-attempt-1", "attempt-core")
+        {
+            CandidateIdentityDigest = DependencyGraphSnapshotIntegrity.ComputeCandidateIdentityDigest(source.Candidate)
+        };
+        var graph = Graph(source with { Evidence = evidence });
+        var projection = DependencyGraphReadOnlyProjection.Create(graph);
 
-        var stage = Assert.Single(DependencyGraphReadOnlyProjection.Create(graph).Stages);
+        Assert.True(projection.IsStructurallyValid);
+        var stage = Assert.Single(projection.Stages);
 
         Assert.Equal(DependencyEvidenceState.Accepted, stage.EvidenceValidationState);
         Assert.Equal("profile-a", stage.EvidenceProfileId);
         Assert.Equal("run-42", stage.EvidenceRunId);
         Assert.Equal("github-actions", stage.EvidenceProviderId);
         Assert.Equal(Digest, stage.EvidenceReportDigest);
+        Assert.Equal(evidence.CandidateIdentityDigest, stage.EvidenceCandidateIdentityDigest);
         var projectedPropertyNames = stage.GetType().GetProperties().Select(p => p.Name).ToArray();
         Assert.DoesNotContain("EvidenceReference", projectedPropertyNames);
         Assert.DoesNotContain("EvidenceBundleDigest", projectedPropertyNames);
