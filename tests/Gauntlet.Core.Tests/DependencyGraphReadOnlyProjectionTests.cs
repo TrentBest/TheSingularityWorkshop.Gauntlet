@@ -48,6 +48,10 @@ public sealed class DependencyGraphReadOnlyProjectionTests
         Assert.Equal(DependencyEvidenceState.Accepted, stage.EvidenceValidationState);
         Assert.Equal("profile-a", stage.EvidenceProfileId);
         Assert.Equal("run-42", stage.EvidenceProviderRunId);
+        Assert.Equal(2, stage.EvidenceProviderRunAttempt);
+        Assert.Equal("preview-v1", stage.EvidenceGauntletVersion);
+        Assert.Equal("gauntlet-run-42", stage.EvidenceGauntletRunId);
+        Assert.Equal(3, stage.EvidenceGauntletRunAttempt);
         Assert.Equal("github-actions", stage.EvidenceProviderId);
         Assert.Equal(Digest, stage.EvidenceReportDigest);
         Assert.Equal(evidence.CandidateIdentityDigest, stage.EvidenceCandidateIdentityDigest);
