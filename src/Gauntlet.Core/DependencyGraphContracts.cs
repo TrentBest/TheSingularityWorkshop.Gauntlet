@@ -55,7 +55,11 @@ public sealed record DependencyStageEvidence(
     string? EvidenceBundleDigest = null,
     string? EvidenceReference = null,
     string? PipelineAttemptId = null,
-    string? StageAttemptId = null);
+    string? StageAttemptId = null)
+{
+    /// <summary>SHA-256 binding to the exact candidate identity carried by the containing stage.</summary>
+    public string? CandidateIdentityDigest { get; init; }
+}
 
 /// <summary>One dependency node and its read-only status projection.</summary>
 public sealed record DependencyStage
