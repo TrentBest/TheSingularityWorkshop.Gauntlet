@@ -63,6 +63,7 @@ jobs:
       - name: Verify generated badge contracts
         run: python3 TheSingularityWorkshop.Gauntlet/scripts/verify-badge-fixtures.py artifacts
 
+      # The renderer invokes the core evaluator, including exact candidate-identity digest binding.
       - name: Render and verify dependency-machine preview states
         shell: bash
         run: |
