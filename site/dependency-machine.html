@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="The Gauntlet dependency machine: a deterministic, read-only view of dependency stages, joins, and evidence states.">
+  <title>Dependency Machine — Gauntlet</title>
+  <style>
+    :root{color-scheme:dark;--ink:#e9edf1;--muted:#a8b5bf;--dim:#71818d;--void:#101820;--steel:#1a2731;--panel:#202f3a;--line:#40515d;--amber:#e4ad55;--amber2:#76572d;--green:#8fc6a1;--red:#dc8d83;--blue:#8db5d2;font-family:"Segoe UI",system-ui,sans-serif}
+    *{box-sizing:border-box}html,body{width:100%;min-height:100%;margin:0}body{color:var(--ink);background:radial-gradient(ellipse at 50% 40%,#293c49 0,#172630 48%,#0d151c 100%);overflow-x:hidden}
+    a{color:var(--amber);text-decoration:none}a:hover{text-decoration:underline;color:#ffe0a4}a:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+    .frame{min-height:100svh;max-width:1600px;margin:auto;padding:0 30px;display:grid;grid-template-rows:58px auto 1fr 48px}
+    header,footer{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #ffffff20}
+    .brand{display:flex;align-items:center;gap:12px;font-size:.72rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+    .sigil{width:25px;height:25px;border:1px solid var(--amber);transform:rotate(45deg);display:grid;place-items:center;color:var(--amber)}.sigil span{transform:rotate(-45deg)}
+    .nav{display:flex;gap:22px;font-size:.65rem;letter-spacing:.13em;text-transform:uppercase}.nav a{color:var(--muted)}
+    .mast{display:flex;justify-content:space-between;align-items:end;gap:25px;padding:28px 0 18px}
+    .eyebrow,.micro{color:var(--amber);font-size:.62rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+    h1{font-size:clamp(2.1rem,4vw,4.4rem);line-height:.9;letter-spacing:-.06em;text-transform:uppercase;margin:10px 0}
+    .mast p{max-width:590px;color:#bdc8d0;line-height:1.55;font-size:.88rem;margin:0}
+    .seal{border:1px solid var(--amber2);padding:10px 13px;color:#f0c77e;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+    main{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;padding:8px 0 22px}
+    .machine{position:relative;min-height:510px;border:1px solid #60748255;background:linear-gradient(145deg,#1b2b35dd,#101a21f5);box-shadow:0 22px 65px #0007;overflow:hidden}
+    .machine:before{content:"";position:absolute;inset:0;background:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+    .machine-head{position:relative;display:flex;justify-content:space-between;gap:16px;padding:16px 19px;border-bottom:1px solid #ffffff20}
+    .machine-head strong{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}.machine-head span{color:var(--muted);font-size:.62rem}
+    .graph{position:relative;min-height:420px;padding:25px 24px 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,1fr);gap:15px;align-items:center}
+    .track{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+    .track path{fill:none;stroke:#a5bac866;stroke-width:2;stroke-dasharray:5 7}.track .active{stroke:#e4ad55aa;stroke-width:2.5;stroke-dasharray:none}
+    .stage{position:relative;z-index:1;min-width:0;min-height:104px;padding:12px 10px 10px;background:linear-gradient(155deg,#2a3c47,#17242d);border:1px solid #71818d88;box-shadow:0 10px 24px #0007;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+    .stage:after{content:"";position:absolute;inset:4px;border:1px solid #ffffff0b;pointer-events:none}
+    .stage .kind{font-size:.53rem;letter-spacing:.15em;text-transform:uppercase;color:var(--amber)}
+    .stage b{font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;overflow-wrap:anywhere}
+    .stage small{font-size:.57rem;color:var(--muted)}
+    .apparatus{width:39px;height:27px;position:relative;display:grid;place-items:center;color:#c4d0d8}
+    .gear{width:25px;height:25px;border:4px dashed var(--blue);border-radius:50%;position:relative}
+    .gear:after{content:"";position:absolute;width:5px;height:5px;background:var(--amber);border-radius:50%;inset:6px}
+    .hammer{height:25px;width:2px;background:#cbd5e1;transform-origin:top;position:absolute;top:0;left:19px}
+    .hammer:after{content:"";position:absolute;bottom:-2px;left:-7px;width:16px;height:7px;background:#9eacb8;border:1px solid var(--amber)}
+    .crusher{width:30px;height:8px;background:#9eacb8;border:1px solid var(--amber);clip-path:polygon(0 0,100% 0,100% 55%,85% 100%,70% 55%,55% 100%,40% 55%,25% 100%,0 55%)}
+    .gate{width:25px;height:26px;border:2px solid var(--amber);background:repeating-linear-gradient(90deg,transparent 0 5px,#9eacb8 5px 7px)}
+    .s0{grid-column:1;grid-row:2}.s1{grid-column:2;grid-row:1}.s2{grid-column:3;grid-row:1}.s3{grid-column:2;grid-row:2}.s4{grid-column:2;grid-row:3}.s5{grid-column:4;grid-row:2}
+    .s0 .gear,.s3 .gear,.s4 .gear{animation:turn 18s linear infinite}.s1 .hammer,.s2 .hammer{animation:swing 3.5s ease-in-out infinite alternate}.s5 .gate{animation:gateglow 4s ease-in-out infinite}
+    .knight{position:absolute;z-index:2;left:calc(62% - 10px);top:calc(50% - 14px);width:20px;height:27px;opacity:.92;filter:drop-shadow(0 0 9px #e4ad55aa)}
+    .knight:before{content:"";position:absolute;top:0;left:6px;width:9px;height:9px;border:1px solid #fff;background:#aebbc4;border-radius:50%}
+    .knight:after{content:"";position:absolute;top:10px;left:4px;width:13px;height:15px;background:linear-gradient(90deg,#8b9ba7,#d2dbe0,#70818d);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+    .side{display:flex;flex-direction:column;gap:12px}
+    .panel{border:1px solid var(--line);background:linear-gradient(150deg,#253640ed,#17232cf2);padding:16px;box-shadow:0 12px 32px #0005}
+    .panel h2{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;margin:0 0 12px}
+    .panel p{font-size:.75rem;line-height:1.55;color:#c2cdd4;margin:8px 0}
+    .readout{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #ffffff14;font-size:.68rem}.readout span{color:var(--muted)}.readout b{color:var(--amber);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase}
+    .state-list{display:grid;gap:8px}.state{display:grid;grid-template-columns:9px 1fr;gap:9px;align-items:start;font-size:.68rem;color:#c4ced5}.dot{width:7px;height:7px;margin-top:3px;border-radius:50%;background:var(--blue)}.dot.pass{background:var(--green)}.dot.fail{background:var(--red)}.dot.warn{background:var(--amber)}.dot.lock{background:#a78bfa}
+    .rule{border-left:2px solid var(--amber);padding-left:11px;margin-top:12px!important}
+    footer{border-top:1px solid #ffffff20;border-bottom:0;color:var(--dim);font-size:.57rem;letter-spacing:.1em;text-transform:uppercase}
+    footer a{color:var(--muted)}
+    @keyframes turn{to{transform:rotate(360deg)}}@keyframes swing{from{transform:rotate(-35deg)}to{transform:rotate(35deg)}}@keyframes gateglow{50%{box-shadow:0 0 18px #e4ad5540}}
+    @media(prefers-reduced-motion:reduce){.gear,.hammer,.gate{animation:none!important}}
+    @media(max-width:1050px){.frame{padding:0 18px}.mast{align-items:start;flex-direction:column}.seal{align-self:start}main{grid-template-columns:1fr 260px}.graph{padding:20px 12px;gap:8px}.stage{min-height:94px;padding:8px 5px}}
+    @media(max-width:700px){.frame{display:block;padding:0 13px}header{height:54px}.nav{gap:10px;font-size:.55rem}.mast{padding:22px 0 15px}main{display:flex;flex-direction:column}.machine{min-height:540px}.graph{min-height:440px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,1fr);padding:18px 10px}.track{display:none}.stage{min-height:88px}.s0{grid-column:1;grid-row:1}.s1{grid-column:2;grid-row:1}.s2{grid-column:2;grid-row:2}.s3{grid-column:1;grid-row:2}.s4{grid-column:1;grid-row:3}.s5{grid-column:2;grid-row:3}.side{display:grid;grid-template-columns:1fr 1fr}.side .panel:first-child{grid-column:1/-1}footer{padding:14px 0;gap:10px;flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+<div class="frame">
+  <header>
+    <div class="brand"><span class="sigil"><span>G</span></span> Workshop / Gauntlet</div>
+    <nav class="nav" aria-label="Chamber navigation"><a href="index.html">← Proving ground</a><a href="https://trentbest.github.io/WebPage/">Workshop front door ↗</a><a href="https://trentbest.github.io/StoryBuilder/">StoryBuilder / Archive ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.CiAi">CiAi / governance source ↗</a></nav>
+  </header>
+  <section class="mast">
+    <div><div class="eyebrow">Station 04 · Dependency orchestration</div><h1>The dependency<br>machine.</h1><p>One candidate. A pinned graph. Independent routes that must satisfy their declared prerequisites before a join can move. This chamber is a read-only illustration of the versioned graph contract—not a scheduler and not a live pipeline feed.</p></div>
+    <div class="seal">Preview topology · fixture only · not live evidence</div>
+  </section>
+  <main>
+    <section class="machine" aria-label="Illustrative dependency graph topology">
+      <div class="machine-head"><strong>Mechanical proving course / parallel join</strong><span>Snapshot preview-fixture-v1 · Pipeline preview-only</span></div>
+      <div class="graph">
+        <svg class="track" viewBox="0 0 1000 420" preserveAspectRatio="none" role="img" aria-label="Dependency paths: FSM API feeds GUI Core, Physics, and Serialization; GUI Core feeds GUI WPF; GUI WPF and Serialization join at Renderer.">
+          <path class="active" d="M120 210 L365 90 L610 90 L860 210"/>
+          <path d="M120 210 L365 210"/>
+          <path d="M120 210 L365 330 L860 210"/>
+        </svg>
+        <article class="stage s0"><div class="apparatus"><div class="gear"></div></div><span class="kind">Foundation</span><b>FSM_API</b><small>Root · no upstream</small></article>
+        <article class="stage s1"><div class="apparatus"><div class="hammer"></div></div><span class="kind">Framework</span><b>GUI.Core</b><small>Requires FSM_API</small></article>
+        <article class="stage s2"><div class="apparatus"><div class="crusher"></div></div><span class="kind">Adapter</span><b>GUI.WPF</b><small>Requires GUI.Core</small></article>
+        <article class="stage s3"><div class="apparatus"><div class="gear"></div></div><span class="kind">Parallel branch</span><b>Physics</b><small>Requires FSM_API</small></article>
+        <article class="stage s4"><div class="apparatus"><div class="gear"></div></div><span class="kind">Serialization</span><b>FSM_Serialization</b><small>Requires FSM_API</small></article>
+        <article class="stage s5"><div class="apparatus"><div class="gate"></div></div><span class="kind">Join · all inputs</span><b>Renderer</b><small>Requires GUI.WPF + Serialization</small></article>
+        <span class="knight" aria-hidden="true"></span>
+      </div>
+    </section>
+    <aside class="side">
+      <section class="panel">
+        <h2>Machine law</h2>
+        <div class="readout"><span>Graph model</span><b>Directed acyclic</b></div>
+        <div class="readout"><span>Join rule</span><b>Every upstream passes</b></div>
+        <div class="readout"><span>Snapshot</span><b>Immutable · v1</b></div>
+        <div class="readout"><span>Projection</span><b>Read only</b></div>
+        <p class="rule">A green stage is not permission. The renderer presents a validated projection; CiAi independently authenticates evidence, schedules work, and evaluates policy.</p>
+      </section>
+      <section class="panel">
+        <h2>Eight distinct states</h2>
+        <div class="state-list">
+          <div class="state"><i class="dot pass"></i><span><b>Passed</b> · accepted evidence for this exact attempt</span></div>
+          <div class="state"><i class="dot fail"></i><span><b>Failed</b> · validated campaign failure</span></div>
+          <div class="state"><i class="dot"></i><span><b>Running</b> · current attempt in progress</span></div>
+          <div class="state"><i class="dot warn"></i><span><b>Incomplete</b> · required evidence missing</span></div>
+          <div class="state"><i class="dot lock"></i><span><b>Untrusted</b> · provider or trust chain rejected</span></div>
+          <div class="state"><i class="dot warn"></i><span><b>Invalid</b> · malformed or mismatched evidence</span></div>
+          <div class="state"><i class="dot"></i><span><b>Blocked</b> · upstream prerequisite did not pass</span></div>
+          <div class="state"><i class="dot warn"></i><span><b>Not yet run</b> · eligible, awaiting scheduling</span></div>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>Proving boundary</h2>
+        <p>Five preview fixtures are rendered and verified in CI: passed, failed, incomplete, invalid, and untrusted. Input-order reversal must produce byte-identical output.</p>
+        <p>Preview fixtures contain no production pipeline evidence. Snapshot digests detect mutation; they are not issuer signatures.</p>
+        <p>StoryBuilder provides shared narrative canon and visitor continuity. This link is a navigation handoff, not a runtime integration or evidence dependency.</p>
+        <p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/blob/development/docs/DEPENDENCY_MACHINE.md">Read the machine contract ↗</a></p>
+        <p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions">Inspect workflow evidence ↗</a></p>
+      </section>
+    </aside>
+  </main>
+  <footer><span>Gauntlet · dependency machine / mechanical preview</span><span>Structure is illustrative · exact source and evidence remain authoritative</span><a href="https://trentbest.github.io/StoryBuilder/">Return to the StoryBuilder Archive ↗</a></footer>
+</div>
+</body>
+</html>

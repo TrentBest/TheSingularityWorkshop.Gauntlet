@@ -2,7 +2,6 @@ from pathlib import Path
 from html.parser import HTMLParser
 
 SITE = Path("site")
-ENTRY = SITE / "index.html"
 
 class PageContract(HTMLParser):
     def __init__(self):
@@ -20,21 +19,24 @@ class PageContract(HTMLParser):
         if tag == "a" and attrs.get("href"):
             self.links.append(attrs["href"])
 
-if not ENTRY.is_file():
-    raise SystemExit("Pages entry point site/index.html is missing")
+pages = sorted(SITE.rglob("*.html"))
+if not pages:
+    raise SystemExit("Pages site contains no HTML documents")
 
-parser = PageContract()
-parser.feed(ENTRY.read_text(encoding="utf-8"))
-if not parser.has_title or not parser.has_h1:
-    raise SystemExit("Pages entry point must contain title and h1 elements")
-if not parser.links:
-    raise SystemExit("Pages entry point must contain navigable links")
-for href in parser.links:
-    if href.startswith(("https://", "http://", "#", "mailto:")):
-        continue
-    target = (SITE / href.split("#", 1)[0]).resolve()
-    if not target.is_relative_to(SITE.resolve()):
-        raise SystemExit(f"Local link escapes site root: {href}")
-    if not target.exists():
-        raise SystemExit(f"Broken local link: {href}")
-print(f"Validated {ENTRY} ({len(parser.links)} links)")
+for page in pages:
+    parser = PageContract()
+    parser.feed(page.read_text(encoding="utf-8"))
+    if not parser.has_title or not parser.has_h1:
+        raise SystemExit(f"{page} must contain title and h1 elements")
+    if not parser.links:
+        raise SystemExit(f"{page} must contain navigable links")
+    for href in parser.links:
+        if href.startswith(("https://", "http://", "#", "mailto:")):
+            continue
+        target = (page.parent / href.split("#", 1)[0]).resolve()
+        if not target.is_relative_to(SITE.resolve()):
+            raise SystemExit(f"Local link escapes site root: {page}: {href}")
+        if not target.exists():
+            raise SystemExit(f"Broken local link: {page}: {href}")
+
+print(f"Validated {len(pages)} Pages documents and their local links")

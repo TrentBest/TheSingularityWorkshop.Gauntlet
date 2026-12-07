@@ -16,7 +16,7 @@ Gauntlet does not own composition, CI execution authority, release authorization
 |---|---|---|
 | FSM_API | State/context primitives and FSM behavior | Campaign policy or release verdicts |
 | FSM_COS | MicroBundle dependency resolution, composition, and RuntimeAssembly | Adversarial probe execution or release authorization |
-| Gauntlet.Core | Campaign profiles, probes, invariants, findings, score inputs, run reports, receipt wire contract, signature-payload construction | CI provider trust, host credentials, merge/release permissions |
+| Gauntlet.Core | Campaign profiles, probes, invariants, findings, score inputs, run reports, version-1 dependency graph contracts/evaluation, read-only evidence projection, receipt wire contract, signature-payload construction | CI provider trust, host credentials, merge/release permissions |
 | Gauntlet.Security | ES256 signature verification against an injected host trust store | Private-key custody, trust-store provisioning/distribution, host isolation, merge/release permissions |
 | CI host | Build/test execution, runner isolation, process and resource lifecycle | Gauntlet's domain verdict |
 | CiAi | Exact-run observation, evidence correlation, trust validation, gate policy, reporting | Probe implementation or implicit permission escalation |
@@ -132,7 +132,17 @@ Start with read-only/advisory reporting. Only a separately reviewed policy decis
 
 The integration reuses CiAi's existing exact-run evidence and feedback lane. Do not add a competing callback, authorization ledger, or evidence schema when the existing contracts can be extended.
 
-## 9. Badge as a projection
+## 9. Dependency machine and evidence projection
+
+The initial schema-v1 dependency machine models one pinned pipeline attempt as a directed acyclic graph of candidate stages. Each stage carries an exact repository/package/source/artifact/manifest identity, declared prerequisites, required/optional status, stage-attempt identity, execution/evidence state, and a bounded evidence envelope.
+
+The deterministic evaluator checks snapshot digest integrity, schema and stage identities, DAG structure, prerequisite ordering, candidate identity binding, and exact pipeline/stage-attempt binding. Accepted evidence also requires explicit provider workflow run ID/attempt and Gauntlet campaign version/run ID/attempt. Those external identities are distinct; the local evaluator checks their presence but does not authenticate the provider or independently correlate them with workflow logs and the immutable Gauntlet report. CiAi must perform that independent evidence join before any gate decision.
+
+The read-only projection exposes bounded profile, provider, campaign, report, evidence-bundle, and candidate identity diagnostics. It deliberately omits raw evidence references and payloads. Structural validity is not provider trust, an issuer signature, a CiAi verdict, or authorization to execute, merge, publish, release, or deploy.
+
+The GUI.SVG dependency-machine chamber and its fixtures are deterministic teaching previews. They do not consume live pipeline telemetry and are not production evidence. The renderer is a projection of the graph contract, not a second state machine.
+
+## 10. Badge as a projection
 
 The badge is generated from the same validated status model used by reports. It is not a second state machine and never serves as proof by itself.
 
@@ -145,7 +155,7 @@ A badge must expose or link to the report identity and candidate SHA. Unknown st
 
 GUI.SVG serializes the authored semantic GUI tree. It does not own the campaign clock or execute FSM_API. SVG animation is declarative presentation interpreted by the viewer.
 
-## 10. Security and operations
+## 11. Security and operations
 
 The host owns sandbox creation and destruction, process isolation, filesystem permissions, network policy, secret injection, and resource quotas. The runner must default to no credentials and no network egress. Probe code and candidate code are untrusted.
 
@@ -153,7 +163,7 @@ Persist bounded logs and artifacts with size limits. Redact secrets before evide
 
 The version-1 receipt uses ES256 (ECDSA P-256/SHA-256, P1363) with a strict 64-byte base64url wire value. `Gauntlet.Core` builds the exact canonical, domain-separated signature payload; `Gauntlet.Security` verifies it against an injected trust store with exact key/provider/host binding, key validity, and revocation checks. The trust store and provider key lifecycle are host/operator-owned and are not implemented by Gauntlet yet. See [HOST_SIGNATURE_PROFILE.md](HOST_SIGNATURE_PROFILE.md).
 
-## 11. Non-goals
+## 12. Non-goals
 
 - Replacing ordinary unit, integration, compatibility, or performance tests.
 - Claiming that finite probes prove software is defect-free or secure.

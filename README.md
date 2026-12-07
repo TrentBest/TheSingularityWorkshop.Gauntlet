@@ -81,6 +81,10 @@ The ownership boundaries are deliberate:
 - **FSM_Execution** coordinates bounded repair work and human handoff.
 - **GUI.SVG** generates the animated badge from the same status model; the badge is presentation, not evidence.
 
+### Dependency machine
+
+The dependency machine models a pinned pipeline attempt as a version-1 directed acyclic graph. It validates stable stage and candidate identities, exact candidate-identity digests, artifact/profile/report digests, and explicit separate provider-workflow and Gauntlet-campaign run/attempt identities, and locally checked pipeline/stage-attempt bindings; computes deterministic topological order and fail-closed aggregate states; and exposes a presentation-safe read-only projection. The GUI.SVG chamber renders deterministic preview fixtures, not live pipeline evidence. CiAi remains responsible for provider authentication, scheduling, and gate policy. See the [dependency-machine contract](docs/DEPENDENCY_MACHINE.md), [CiAi evidence handoff](docs/CIAI_EVIDENCE_HANDOFF.md), and [mechanical preview chamber](site/dependency-machine.html).
+
 See [Architecture](docs/ARCHITECTURE.md), [Run Contract](docs/RUN_CONTRACT.md), [SURPS Conformance Profile v1](docs/SURPS_CONFORMANCE_PROFILE_V1.md) ([schema](docs/schemas/surps-conformance-profile-v1.schema.json)), [SURPS participation and Hermit evidence boundary](docs/SURPS_PARTICIPATION.md) ([local catalogue](docs/books/index.md)), [Autonomous Development Pipeline](docs/AUTONOMOUS_DEVELOPMENT_PIPELINE.md), and the [local development guide](docs/DEVELOPMENT.md).
 
 ## 🟢 04 — See it in a minute

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101820">
   <meta name="description" content="Enter the Gauntlet: the Workshop's adversarial proving ground for bounded trials, reproducible findings, and provenance-bound evidence.">
+  <!-- Shared-universe navigation follows StoryBuilder #21; links establish visitor continuity, not technical integration. -->
   <title>Gauntlet — The Proving Ground</title>
   <style>
     :root {
@@ -83,6 +84,34 @@
     .panel li { margin:4px 0; }
     footer { display:flex; justify-content:space-between; align-items:center; gap:15px; color:var(--dim); font-size:.58rem; letter-spacing:.08em; text-transform:uppercase; }
     footer a { color:var(--muted); }
+    .arrival { position:absolute; z-index:4; inset:9% 7%; display:flex; align-items:center; justify-content:center; padding:clamp(16px,3vw,30px); border:1px solid #e4ad5580; background:linear-gradient(145deg,#172630f7,#101a22f8); box-shadow:0 20px 65px #000b,inset 0 0 48px #e4ad550a; text-align:center; }
+    .arrival[hidden] { display:none; }
+    .arrival-stage { width:min(100%,620px); animation:arrival-enter .28s ease both; }
+    .arrival-stage[hidden] { display:none; }
+    .arrival-stage h2 { margin:13px 0; color:var(--ink); font-size:clamp(1.65rem,3vw,3rem); line-height:1.02; letter-spacing:-.045em; }
+    .arrival-stage p { margin:10px auto; max-width:560px; color:#c3cfd7; font-size:clamp(.82rem,1.2vw,1rem); line-height:1.6; }
+    .arrival-stage .proof { color:#f0d29a; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; }
+    .arrival-controls { display:flex; justify-content:center; flex-wrap:wrap; gap:9px; margin-top:22px; }
+    .arrival-button { border:1px solid var(--amber-soft); background:#26343d; color:var(--ink); padding:10px 14px; font:inherit; font-size:.72rem; font-weight:750; letter-spacing:.08em; cursor:pointer; }
+    .arrival-button.primary { background:var(--amber); color:#17212a; border-color:var(--amber); }
+    .arrival-button:focus-visible,.arrival-replay:focus-visible { outline:2px solid var(--amber); outline-offset:4px; }
+    .arrival-progress { width:min(100%,380px); height:3px; margin:18px auto 0; background:#ffffff20; overflow:hidden; }
+    .arrival-progress span { display:block; width:20%; height:100%; background:var(--amber); transition:width .25s ease; }
+    .arrival-count { margin-top:9px; color:var(--muted); font: .62rem ui-monospace,monospace; letter-spacing:.15em; }
+    .arrival-replay { border:1px solid var(--amber-soft); background:transparent; color:var(--amber); padding:7px 10px; font:inherit; font-size:.62rem; letter-spacing:.08em; cursor:pointer; }
+    .arrival-replay[hidden] { display:none; }
+    @keyframes arrival-enter { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+    @media (max-width:650px) {
+      .arrival { inset:5% 4%; padding:14px; }
+      .arrival-stage h2 { font-size:1.8rem; }
+      .arrival-stage p { font-size:.78rem; line-height:1.45; }
+      .arrival-controls { margin-top:14px; }
+      .arrival-button { padding:9px 11px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .arrival-stage { animation:none; }
+      .arrival-progress span { transition:none; }
+    }
     @media (prefers-reduced-motion:no-preference) {
       .ring { animation:rotate 32s linear infinite; }
       .ring.inner { animation-duration:22s; animation-direction:reverse; }
@@ -131,8 +160,9 @@
     <header>
       <div class="brand"><span class="sigil"><span>G</span></span> Workshop / Gauntlet</div>
       <nav class="header-links" aria-label="Workshop navigation">
-        <a href="https://github.com/TrentBest/StoryBuilder/issues/21">Workshop map ↗</a>
-        <a href="https://github.com/TrentBest/TheSingularityWorkshop.CiAi">CiAi ↗</a>
+        <a href="https://trentbest.github.io/WebPage/">Workshop front door ↗</a><a href="https://trentbest.github.io/StoryBuilder/">StoryBuilder / Archive ↗</a>
+        <a href="dependency-machine.html">Dependency machine ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.CiAi">CiAi / governance source ↗</a>
+        <button class="arrival-replay" id="arrival-replay" type="button" hidden>Replay opening ↺</button>
       </nav>
     </header>
 
@@ -145,7 +175,46 @@
         <a class="source-link" href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/issues/6">Enter the SURPS proving lane ↗</a>
       </section>
 
-      <section class="chamber" aria-label="Illustrative proving-ground chamber schematic">
+      <section class="chamber" aria-label="Illustrative proving-ground chamber schematic" tabindex="-1">
+        <section class="arrival" id="arrival" role="region" aria-label="Gauntlet opening sequence" aria-live="polite">
+          <div class="arrival-stage" data-title="Arrival">
+            <div class="eyebrow">Arrival · 01 / 05</div>
+            <h2>A promise enters the proving ground.</h2>
+            <p>Every tool, package, and Experience makes a claim. Gauntlet gives that claim a bounded place to be challenged—without pretending a test result is permission.</p>
+            <p class="proof">The Workshop proving grounds · Gauntlet</p>
+            <p><a class="arrival-button" href="dependency-machine.html">Open the dependency machine ↗</a></p>
+          </div>
+          <div class="arrival-stage" data-title="Candidate" hidden>
+            <div class="eyebrow">Identity · 02 / 05</div>
+            <h2>First, lock the candidate.</h2>
+            <p>A branch name is not enough. The trial names the repository, immutable source revision, artifact identity, profile, and exact attempt that the evidence describes.</p>
+            <p class="proof">Source SHA · artifact digest · profile identity</p>
+          </div>
+          <div class="arrival-stage" data-title="Challenge" hidden>
+            <div class="eyebrow">Challenge · 03 / 05</div>
+            <h2>Exercise only the declared boundary.</h2>
+            <p>Trusted probes test bounded behavior and invariants. Independent branches can progress in parallel; a failed prerequisite blocks its descendants, not unrelated work.</p>
+            <p class="proof">Candidate-controlled execution remains disabled</p>
+          </div>
+          <div class="arrival-stage" data-title="Evidence" hidden>
+            <div class="eyebrow">Evidence · 04 / 05</div>
+            <h2>A result must carry its identity.</h2>
+            <p>Candidate, provider workflow attempt, Gauntlet campaign attempt, pipeline attempt, and stage attempt are distinct. Missing, stale, invalid, or untrusted evidence never becomes green.</p>
+            <p class="proof"><a href="dependency-machine.html">Inspect the dependency machine ↗</a></p>
+          </div>
+          <div class="arrival-stage" data-title="Handoff" hidden>
+            <div class="eyebrow">Handoff · 05 / 05</div>
+            <h2>Evidence informs. People decide.</h2>
+            <p>CiAi independently correlates provider evidence and owns gate policy. People retain merge, release, publication, and deployment authority. Now enter the chamber and inspect the machine.</p>
+            <p class="proof">A proving ground, not an authorization service</p>
+          </div>
+          <div class="arrival-progress" aria-hidden="true"><span id="arrival-fill"></span></div>
+          <div class="arrival-count" id="arrival-count">01 / 05</div>
+          <div class="arrival-controls">
+            <button class="arrival-button primary" id="arrival-next" type="button">Continue →</button>
+            <button class="arrival-button" id="arrival-skip" type="button">Skip / Explore now</button>
+          </div>
+        </section>
         <div class="ring"></div><div class="ring inner"></div>
         <div class="core"><div><b>TRUSTED<br>TRIALS</b><small>Candidate → evidence</small></div></div>
         <div class="node n1"><strong>Identity lock</strong><small>Exact revision</small></div>
@@ -155,14 +224,14 @@
         <div class="chamber-caption">Schematic · not a live execution console</div>
       </section>
 
-      <aside class="console" aria-label="Current repository evidence">
-        <div class="console-head"><h2>Development / evidence console</h2><span class="signal">Deployment not verified</span></div>
-        <div class="readout"><span>Core contracts · run #368</span><strong class="state ok">Passed</strong></div>
-        <div class="readout"><span>GUI.SVG badge contracts · #384</span><strong class="state ok">Passed</strong></div>
-        <div class="readout"><span>Sith branch policy · #412</span><strong class="state bad">Blocked</strong></div>
-        <div class="readout"><span>Pages · latest validated source</span><strong class="state pending">Build only</strong></div>
-        <p class="revision">HEAD 2fbac018ac3bb56a03d3b297527785819a1c573c · 4 branches present; policy requires development + master only.</p>
-        <div class="console-foot"><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions">Inspect exact runs ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet">Source ledger ↗</a></div>
+      <aside class="console" aria-label="Repository evidence and publication boundary">
+        <div class="console-head"><h2>Development / evidence console</h2><span class="signal">Publication not authorized</span></div>
+        <div class="readout"><span>Core contracts</span><a class="state pending" href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/workflows/core.yml">Inspect exact runs ↗</a></div>
+        <div class="readout"><span>GUI.SVG + dependency machine</span><a class="state pending" href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/workflows/badge.yml">Inspect render checks ↗</a></div>
+        <div class="readout"><span>Pages artifact provenance</span><a class="state pending" href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/workflows/pages.yml">Inspect build runs ↗</a></div>
+        <div class="readout"><span>Publication gate</span><strong class="state bad">Owner dispatch only</strong></div>
+        <p class="revision">This is a briefing surface, not live telemetry. Open the exact workflow runs before relying on a status; Pages artifact assembly and public deployment are separate events.</p>
+        <div class="console-foot"><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions">All workflow evidence ↗</a><a href="build.json">Artifact provenance ↗</a></div>
       </aside>
     </main>
 
@@ -181,7 +250,57 @@
       </details>
     </nav>
 
-    <footer><span>Gauntlet · one distinct place in The Singularity Workshop</span><span>Illustrative chamber · source and exact workflow runs remain authoritative</span><a href="https://github.com/TrentBest/StoryBuilder/issues/21">Return to the Workshop map ↗</a></footer>
+    <footer><span>Gauntlet · the Workshop proving grounds</span><span>Illustrative chamber · source and exact workflow runs remain authoritative</span><a href="https://trentbest.github.io/StoryBuilder/">Return to the StoryBuilder Archive ↗</a></footer>
   </div>
+  <script>
+    (() => {
+      const arrival = document.getElementById("arrival");
+      const scenes = [...arrival.querySelectorAll(".arrival-stage")];
+      const next = document.getElementById("arrival-next");
+      const skip = document.getElementById("arrival-skip");
+      const replay = document.getElementById("arrival-replay");
+      const fill = document.getElementById("arrival-fill");
+      const count = document.getElementById("arrival-count");
+      let active = 0;
+
+      function show(index) {
+        active = Math.max(0, Math.min(scenes.length - 1, index));
+        scenes.forEach((scene, i) => {
+          scene.hidden = i !== active;
+          scene.setAttribute("aria-hidden", String(i !== active));
+        });
+        fill.style.width = ((active + 1) / scenes.length * 100) + "%";
+        count.textContent = String(active + 1).padStart(2, "0") + " / " + String(scenes.length).padStart(2, "0");
+        next.textContent = active === scenes.length - 1 ? "Explore the proving ground →" : "Continue →";
+      }
+
+      function close() {
+        arrival.hidden = true;
+        replay.hidden = false;
+        document.querySelector(".chamber").focus();
+      }
+
+      next.addEventListener("click", () => {
+        if (active === scenes.length - 1) close();
+        else {
+          show(active + 1);
+          next.focus();
+        }
+      });
+      skip.addEventListener("click", close);
+      replay.addEventListener("click", () => {
+        arrival.hidden = false;
+        show(0);
+        next.focus();
+      });
+      document.addEventListener("keydown", event => {
+        if (arrival.hidden) return;
+        if (event.key === "Escape") close();
+        if (event.key === "ArrowRight" && active < scenes.length - 1) show(active + 1);
+        if (event.key === "ArrowLeft" && active > 0) show(active - 1);
+      });
+      show(0);
+    })();
+  </script>
 </body>
 </html>

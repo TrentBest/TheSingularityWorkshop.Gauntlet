@@ -5,12 +5,29 @@
 **Current release state:** `NOT READY`  
 **Final owner review:** `NOT REQUESTED`  
 **Publication authorization:** `NOT GRANTED`  
-**Last reviewed:** 2026-11-23
+**Last reviewed:** 2026-12-07
 
 > [!IMPORTANT]
 > Completing this checklist does not authorize a merge, NuGet publication, GitHub release, deployment, or any other privileged action. The owner must review the exact release candidate and explicitly authorize publication. No automation, passing test, badge, score, or agent may infer that authorization.
 
-## Current readiness snapshot — 2026-11-23
+## Current readiness snapshot — 2026-12-07
+
+**Engineering progress:** The .NET 10 core/security contracts, strict version-1 host-receipt wire contract, bounded RFC 8785 signature-payload builder, ES256 verifier, and immutable process-local trust snapshot remain implemented. Draft PR #8 adds the initial schema-v1 dependency graph contract, deterministic evaluator, canonical snapshot integrity digest, exact candidate-identity digest binding, distinct provider-workflow and Gauntlet-campaign run/attempt identities, and read-only projection. The evaluator checks local candidate/pipeline/stage bindings and requires provider/report identity fields; it does not authenticate or independently correlate external provider evidence. CiAi must perform that independent join. The Pages cockpit links the Workshop front door, StoryBuilder Archive, and CiAi, removes stale hard-coded telemetry, and exposes exact Pages artifact provenance. Its five-beat silent arrival supports Skip/Replay, keyboard progression, and reduced-motion handling. The executable browser experiment and full exploration-mode handoff remain planned, so the destination is still a prototype/partial experience. The schema-v1 graph serializer is deterministic but is not RFC 8785 JCS. The production CiAi/Gauntlet provider adapter and candidate-execution host remain unimplemented.
+
+**Repository hygiene:** The current branch inventory is exactly `development`, `master`, and `feature/dependency-machine-integration`. Obsolete draft PRs #3 and #5 were closed without merging, and their feature branches were deleted. PR #8 remains open and draft against `development`; its feature branch is the sole noncanonical ref. The current-head Sith Policy run [#47759688913](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/47759688913) failed because that one temporary PR branch exists alongside the two canonical branches. The canonical pair is therefore not yet restored. The feature branch remains owner-controlled; no branch deletion, merge, release, package publication, or Pages deployment was performed.
+
+**Exact-head validation:** The latest completed implementation checkpoint, `64d7a9889a30c23480ef6427f43caf510c1ef87b`, completed all four pull-request checks successfully. The current PR head, `26a89a1ef78ec3e12eb23033df8aca7384e5c246`, is a documentation-only follow-up; its fresh PR checks are queued (Core [#47759695952](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/47759695952), GUI.SVG [#47759695915](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/47759695915), Pages [#47759696449](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/47759696449), SURPS [#47759695903](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/47759695903)). The completed implementation-checkpoint results are:
+
+- Core contracts [#47753248781](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/47753248781) — **success**.
+- GUI.SVG badge contracts [#47753248719](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/47753248719) — **success**, including dependency-machine renderer build, all five preview-state renders, fixture verification, and reordered-graph deterministic-output comparison.
+- Pages [#47753249079](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/47753249079) — **success**; static site build, exact-source artifact assembly, and CiAi repository/progress contract validation passed. The deploy job was **skipped**.
+- SURPS Enrollment [#47753248769](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/47753248769) — **success**.
+
+The separate Sith Policy push run [#47753239996](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/47753239996) **failed** because the temporary PR branch remains alongside `development` and `master`. These results validate the exact implementation checkpoint above. They are not yet completed validation of the current documentation-only PR head; its queued runs must finish. The Pages workflow produced and validated an artifact at the implementation checkpoint; no deployment was dispatched and no live deployment is claimed.
+
+**Remaining release blockers:** Candidate-controlled execution remains disabled pending a production strong-isolation host and independent OS-level qualification, authenticated host receipts and durable replay protection, provider onboarding and the production CiAi/Gauntlet evidence adapter, adversarial qualification, first-release scope/API/package review, SBOM and clean consumer-install evidence, exact-candidate release dossier, and final owner review/explicit publication authorization. The current PR work is not a release candidate and does not change the repository's `NOT READY` release state.
+
+## Historical readiness snapshot — 2026-11-23 (superseded)
 
 **Engineering progress:** The .NET 10 core, strict version-1 receipt JSON contract, bounded RFC 8785 signature-payload builder, ES256 verifier, and immutable process-local trust snapshot remain implemented. The test-only JCS integration passes all six official RFC 8785 JSON vectors, all 23 Appendix B finite-number vectors, and the end-to-end ES256 verification path. The latest recorded `development` verification for the SURPS CORE Spying metadata fixture reports 79/79 core/security tests and 47/47 JCS integration tests passed in [core workflow #298](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/45093816022); the [GUI.SVG badge workflow #314](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/45093816039) also passed, and the dependency audit reported no vulnerable packages. `development` remains the active working line; `master` remains unchanged at `0dda74197b4f7fc3f547dc369737227beb6c22d2`.
 
@@ -150,7 +167,7 @@ This is deliberately **NOT READY**. Passing unit/integration tests and badges do
 - [x] Core contract test project and GitHub Actions workflow exist.
 - [x] Badge and Sith policy workflows exist.
 - [x] Workflows use read-only permissions where feasible; badge workflow pins its checkout/setup/upload actions to immutable SHAs.
-- [!] Sith policy is currently non-compliant: four branches exist (`master`, `development`, and the two active PR branches listed in the current readiness snapshot). Neither feature branch is safe to delete while its distinct draft PR work remains active; consolidate cleanup into one reviewed batch after safe integration or explicit abandonment.
+- [!] Sith policy is currently non-compliant: three branches exist (`master`, `development`, and `feature/dependency-machine-integration`, the sole active draft-PR branch). The branch is not deleted; the owner retains control of branch cleanup after PR #8 is reconciled.
 - [ ] Run the complete Release build and test suite from a clean checkout of the exact release-candidate SHA. Core and tests are now targeting .NET 10; validate the full workflow after this migration.
 - [x] Run all badge fixture generation and verification from a clean checkout; archive the exact generated artifacts. The .NET 10-only badge workflow builds, renders, verifies, and uploads all four SVG states.
 - [ ] Add explicit workflow for formatting/analyzers and fail on warnings selected by policy.
