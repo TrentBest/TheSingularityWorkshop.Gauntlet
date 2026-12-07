@@ -36,7 +36,7 @@ The optional `CiAi.WithGauntlet()` registration is declarative discovery/configu
 | `DependencyStageEvidence.ProfileId/Version/Digest` | Exact profile selected for the run and independently matched to the report |
 | `ProviderRunId` | Exact provider workflow run identifier observed independently by CiAi |
 | `ProviderRunAttempt` | One-based attempt number for that provider workflow run; must not be inferred from the run ID |
-| `GauntletVersion` | Exact Gauntlet runner implementation version recorded in the report and checked against trusted release/source identity |
+| `GauntletVersion` | Exact Gauntlet runner implementation version recorded in the report; CiAi must compare it with trusted release/source identity before acceptance |
 | `GauntletRunId` | Exact campaign run identity from the immutable Gauntlet report |
 | `GauntletRunAttempt` | One-based campaign attempt number from that report; distinct from the provider workflow attempt |
 | `ReportDigest` | Independently recomputed digest of the immutable Gauntlet report |
