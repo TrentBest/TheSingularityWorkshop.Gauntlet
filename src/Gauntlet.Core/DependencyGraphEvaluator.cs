@@ -173,6 +173,8 @@ public static class DependencyGraphEvaluator
                 if (string.IsNullOrWhiteSpace(evidence.ProfileId) || evidence.ProfileVersion < 1 ||
                     !IsSha256(evidence.ProfileDigest) || string.IsNullOrWhiteSpace(evidence.RunId) ||
                     !IsSha256(evidence.ReportDigest) || string.IsNullOrWhiteSpace(evidence.ProviderId) ||
+                    !IsSha256(evidence.CandidateIdentityDigest) ||
+                    !string.Equals(evidence.CandidateIdentityDigest, DependencyGraphSnapshotIntegrity.ComputeCandidateIdentityDigest(candidate), StringComparison.Ordinal) ||
                     !IsSha256(evidence.EvidenceBundleDigest) || !IsHttpsReference(evidence.EvidenceReference) ||
                     !string.Equals(evidence.PipelineAttemptId, pipelineAttemptId, StringComparison.Ordinal) ||
                     !string.Equals(evidence.StageAttemptId, stage.AttemptId, StringComparison.Ordinal))
