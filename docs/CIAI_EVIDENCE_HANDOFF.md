@@ -43,7 +43,7 @@ The optional `CiAi.WithGauntlet()` registration is declarative discovery/configu
 | `ProviderId` | Registered and authenticated provider identity; a string supplied by the report is not authentication |
 | `EvidenceBundleDigest` | Provider-observed digest of the complete evidence bundle, including the receipt where required |
 | `EvidenceReference` | Exact durable HTTPS reference to the evidence artifact/report |
-| `PipelineAttemptId` | Exact pipeline attempt identity; do not substitute provider RunId/RunAttempt |
+| `PipelineAttemptId` | Exact pipeline attempt identity; do not substitute `ProviderRunId`/`ProviderRunAttempt` |
 | `StageAttemptId` / `DependencyStage.AttemptId` | Unique attempt for this graph stage; must match the validated report binding |
 
 CiAi's `CiWorkflowEvidencePacket` is the exact-run envelope for workflow observations and validated workflow provenance. It is **not** itself a Gauntlet report, a host receipt, or a Gauntlet issuer signature. Its `WorkflowDefinitionTrusted`, `CheckoutVerified`, `EvidenceComplete`, and `IsSuccessful` facts must not be repurposed as proof that the Gauntlet report or host execution is trusted.
