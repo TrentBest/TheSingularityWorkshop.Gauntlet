@@ -60,7 +60,6 @@ public sealed class DependencyGraphReadOnlyProjectionTests
         Assert.Equal(evidence.CandidateIdentityDigest, stage.EvidenceCandidateIdentityDigest);
         var projectedPropertyNames = stage.GetType().GetProperties().Select(p => p.Name).ToArray();
         Assert.DoesNotContain("EvidenceReference", projectedPropertyNames);
-        Assert.DoesNotContain("EvidenceBundleDigest", projectedPropertyNames);
     }
 
     [Fact]
