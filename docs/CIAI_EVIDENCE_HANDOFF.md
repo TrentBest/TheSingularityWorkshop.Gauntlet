@@ -28,6 +28,7 @@ The optional `CiAi.WithGauntlet()` registration is declarative discovery/configu
 | Dependency-machine field | Required source / rule |
 |---|---|
 | `DependencyCandidateIdentity.Repository` | Canonical owner/repository from the independently observed CiAi run |
+| `DependencyStageEvidence.CandidateIdentityDigest` | SHA-256 of the canonical `DependencyCandidateIdentity` record; evaluator recomputes and compares it to the containing stage candidate |
 | `PackageId` | Exact dependency/package identity from the pinned dependency graph; never inferred from a display label |
 | `SourceCommitSha` | Exact candidate checkout SHA from validated CiAi provenance, not merely the workflow-definition SHA |
 | `ArtifactDigest` | Provider-observed digest of the exact candidate artifact or manifest being tested |
