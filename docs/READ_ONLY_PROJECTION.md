@@ -4,7 +4,7 @@
 
 - Valid snapshots are ordered by the evaluator's deterministic topological order.
 - Invalid snapshots remain visibly `Invalid`; their stages are listed in ordinal stage-ID order for diagnosis.
-- The projection contains candidate identifiers, stage state, attempt identity, prerequisite IDs, and bounded evidence diagnostic metadata: validation state, profile ID, provider run ID, provider ID, and report digest. Accepted evidence is structurally bound to the canonical SHA-256 digest of the exact candidate identity in its containing stage.
+- The projection contains candidate identifiers, stage state, attempt identity, prerequisite IDs, and bounded evidence diagnostic metadata: validation state, profile ID, provider run ID, provider ID, report digest, and candidate-identity digest. Accepted evidence is structurally bound to the canonical SHA-256 digest of the exact candidate identity in its containing stage.
 - It deliberately excludes evidence payloads, evidence bundle references, and external evidence URLs. A renderer can identify which evidence decision it is displaying without gaining a dereference path or access to raw evidence.
 - The projection is immutable from the caller's perspective and copies its stage and prerequisite collections.
 
