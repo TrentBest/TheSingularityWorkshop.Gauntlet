@@ -171,8 +171,10 @@ public static class DependencyGraphEvaluator
                 if (stage.Status is not (DependencyStageStatus.Passed or DependencyStageStatus.Failed))
                     errors.Add($"Stage '{stage.StageId}' cannot carry accepted evidence while its status is '{stage.Status}'.");
                 if (string.IsNullOrWhiteSpace(evidence.ProfileId) || evidence.ProfileVersion < 1 ||
-                    !IsSha256(evidence.ProfileDigest) || string.IsNullOrWhiteSpace(evidence.RunId) ||
+                    !IsSha256(evidence.ProfileDigest) || string.IsNullOrWhiteSpace(evidence.ProviderRunId) ||
                     !IsSha256(evidence.ReportDigest) || string.IsNullOrWhiteSpace(evidence.ProviderId) ||
+                    evidence.ProviderRunAttempt < 1 || string.IsNullOrWhiteSpace(evidence.GauntletVersion) ||
+                    string.IsNullOrWhiteSpace(evidence.GauntletRunId) || evidence.GauntletRunAttempt < 1 ||
                     !IsSha256(evidence.CandidateIdentityDigest) ||
                     !string.Equals(evidence.CandidateIdentityDigest, DependencyGraphSnapshotIntegrity.ComputeCandidateIdentityDigest(candidate), StringComparison.Ordinal) ||
                     !IsSha256(evidence.EvidenceBundleDigest) || !IsHttpsReference(evidence.EvidenceReference) ||
