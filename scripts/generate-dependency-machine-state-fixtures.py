@@ -19,6 +19,11 @@ states = {
     "untrusted": (7, 3),
 }
 
+def candidate_identity_digest(candidate):
+    payload = json.dumps(candidate, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return "sha256:" + sha256(payload).hexdigest()
+
+
 for name, (status, evidence_state) in states.items():
     fixture = deepcopy(source)
     fixture["snapshotId"] = f"preview-fixture-{name}-v1"
@@ -32,6 +37,10 @@ for name, (status, evidence_state) in states.items():
         else:
             stage["status"] = 4
             stage["evidence"] = None
+
+    for stage in fixture["stages"]:
+        if stage["evidence"] is not None:
+            stage["evidence"]["candidateIdentityDigest"] = candidate_identity_digest(stage["candidate"])
 
     canonical = deepcopy(fixture)
     canonical["snapshotDigest"] = None
