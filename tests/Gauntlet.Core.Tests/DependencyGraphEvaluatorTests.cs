@@ -70,6 +70,19 @@ public sealed class DependencyGraphEvaluatorTests
     }
 
     [Fact]
+    public void Accepted_evidence_must_bind_the_exact_candidate_identity()
+    {
+        var valid = Stage("core", status: DependencyStageStatus.Passed);
+        var changedCandidate = valid with
+        {
+            Candidate = valid.Candidate with { SourceCommitSha = "cccccccccccccccccccccccccccccccccccccccc" }
+        };
+        var graph = Graph(changedCandidate);
+
+        Assert.False(DependencyGraphEvaluator.Validate(graph).IsValid);
+    }
+
+    [Fact]
     public void Accepted_evidence_requires_an_evidence_bundle_digest_and_reference()
     {
         var evidence = Stage("core", status: DependencyStageStatus.Passed).Evidence!;
@@ -286,13 +299,17 @@ public sealed class DependencyGraphEvaluatorTests
         string[]? upstream = null,
         DependencyStageStatus status = DependencyStageStatus.NotYetRun)
     {
+        var candidate = new DependencyCandidateIdentity("owner/repo", id, Commit, Digest, null);
         var evidence = status is DependencyStageStatus.Passed or DependencyStageStatus.Failed
             ? new DependencyStageEvidence("standard", 1, Digest, $"run-{id}", Digest, "trusted-provider", DependencyEvidenceState.Accepted, Digest, $"https://example.invalid/evidence/run-{id}", "pipeline-attempt-1", $"attempt-{id}")
+            {
+                CandidateIdentityDigest = DependencyGraphSnapshotIntegrity.ComputeCandidateIdentityDigest(candidate)
+            }
             : null;
 
         return new DependencyStage(
             id,
-            new DependencyCandidateIdentity("owner/repo", id, Commit, Digest, null),
+            candidate,
             upstream ?? [],
             true,
             $"attempt-{id}",
