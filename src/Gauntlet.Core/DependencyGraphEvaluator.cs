@@ -160,7 +160,7 @@ public static class DependencyGraphEvaluator
             errors.Add($"Stage '{stage.StageId}' has an unknown status value.");
 
         var terminalEvidenceRequired = stage.Status is DependencyStageStatus.Passed or DependencyStageStatus.Failed;
-        if (terminalEvidenceRequired && !HasAcceptedEvidence(stage.Evidence, pipelineAttemptId, stage.AttemptId))
+        if (terminalEvidenceRequired && !HasAcceptedEvidence(stage.Evidence, candidate, pipelineAttemptId, stage.AttemptId))
             errors.Add($"Terminal stage '{stage.StageId}' requires accepted, fully bound campaign evidence.");
         if (stage.Evidence is { } evidence)
         {
@@ -188,10 +188,12 @@ public static class DependencyGraphEvaluator
 
     private static bool HasAcceptedEvidence(
         DependencyStageEvidence? evidence,
+        DependencyCandidateIdentity candidate,
         string pipelineAttemptId,
         string stageAttemptId) =>
         evidence is not null &&
         evidence.ValidationState == DependencyEvidenceState.Accepted &&
+        string.Equals(evidence.CandidateIdentityDigest, DependencyGraphSnapshotIntegrity.ComputeCandidateIdentityDigest(candidate), StringComparison.Ordinal) &&
         string.Equals(evidence.PipelineAttemptId, pipelineAttemptId, StringComparison.Ordinal) &&
         string.Equals(evidence.StageAttemptId, stageAttemptId, StringComparison.Ordinal) &&
         !string.IsNullOrWhiteSpace(evidence.ProfileId) &&
