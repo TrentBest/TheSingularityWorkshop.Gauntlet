@@ -48,7 +48,7 @@ public sealed record DependencyStageEvidence(
     string ProfileId,
     int ProfileVersion,
     string ProfileDigest,
-    string RunId,
+    string ProviderRunId,
     string ReportDigest,
     string ProviderId,
     DependencyEvidenceState ValidationState,
@@ -57,6 +57,18 @@ public sealed record DependencyStageEvidence(
     string? PipelineAttemptId = null,
     string? StageAttemptId = null)
 {
+    /// <summary>One-based attempt number for the provider workflow run.</summary>
+    public int ProviderRunAttempt { get; init; }
+
+    /// <summary>Exact Gauntlet runner implementation version recorded by the campaign report.</summary>
+    public string? GauntletVersion { get; init; }
+
+    /// <summary>Exact run identity from the Gauntlet campaign report.</summary>
+    public string? GauntletRunId { get; init; }
+
+    /// <summary>One-based attempt number from the Gauntlet campaign report.</summary>
+    public int GauntletRunAttempt { get; init; }
+
     /// <summary>SHA-256 binding to the exact candidate identity carried by the containing stage.</summary>
     public string? CandidateIdentityDigest { get; init; }
 }
