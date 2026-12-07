@@ -308,6 +308,10 @@ public sealed class DependencyGraphEvaluatorTests
         var evidence = status is DependencyStageStatus.Passed or DependencyStageStatus.Failed
             ? new DependencyStageEvidence("standard", 1, Digest, $"run-{id}", Digest, "trusted-provider", DependencyEvidenceState.Accepted, Digest, $"https://example.invalid/evidence/run-{id}", "pipeline-attempt-1", $"attempt-{id}")
             {
+                ProviderRunAttempt = 1,
+                GauntletVersion = "preview-v1",
+                GauntletRunId = $"gauntlet-{id}",
+                GauntletRunAttempt = 1,
                 CandidateIdentityDigest = DependencyGraphSnapshotIntegrity.ComputeCandidateIdentityDigest(candidate)
             }
             : null;
