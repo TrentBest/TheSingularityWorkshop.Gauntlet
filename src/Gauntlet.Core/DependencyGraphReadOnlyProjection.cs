@@ -103,6 +103,10 @@ public sealed record DependencyStageReadOnlyProjection(
     DependencyEvidenceState? EvidenceValidationState,
     string? EvidenceProfileId,
     string? EvidenceProviderRunId,
+    int? EvidenceProviderRunAttempt,
+    string? EvidenceGauntletVersion,
+    string? EvidenceGauntletRunId,
+    int? EvidenceGauntletRunAttempt,
     string? EvidenceProviderId,
     string? EvidenceReportDigest,
     string? EvidenceCandidateIdentityDigest)
@@ -121,6 +125,10 @@ public sealed record DependencyStageReadOnlyProjection(
             stage.Evidence?.ValidationState,
             stage.Evidence?.ProfileId,
             stage.Evidence?.ProviderRunId,
+            stage.Evidence?.ProviderRunAttempt,
+            stage.Evidence?.GauntletVersion,
+            stage.Evidence?.GauntletRunId,
+            stage.Evidence?.GauntletRunAttempt,
             stage.Evidence?.ProviderId,
             stage.Evidence?.ReportDigest,
             stage.Evidence?.CandidateIdentityDigest);
