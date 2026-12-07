@@ -104,7 +104,8 @@ public sealed record DependencyStageReadOnlyProjection(
     string? EvidenceProfileId,
     string? EvidenceRunId,
     string? EvidenceProviderId,
-    string? EvidenceReportDigest)
+    string? EvidenceReportDigest,
+    string? EvidenceCandidateIdentityDigest)
 {
     internal static DependencyStageReadOnlyProjection From(DependencyStage stage) =>
         new(
@@ -121,5 +122,6 @@ public sealed record DependencyStageReadOnlyProjection(
             stage.Evidence?.ProfileId,
             stage.Evidence?.RunId,
             stage.Evidence?.ProviderId,
-            stage.Evidence?.ReportDigest);
+            stage.Evidence?.ReportDigest,
+            stage.Evidence?.CandidateIdentityDigest);
 }
