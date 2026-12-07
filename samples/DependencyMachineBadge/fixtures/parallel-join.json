@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "snapshotId": "preview-fixture-v1",
-  "snapshotDigest": "sha256:300f0265f9eeb09d8431f68889948390ef9d8bea541c5cd48e85208f594a8f9c",
+  "snapshotDigest": "sha256:6ad40a45681b6e403bb3faee54cc153167e3d45b0d8200655bd486dc4133c619",
   "pipelineAttemptId": "preview-only",
   "stages": [
     {
@@ -28,7 +28,8 @@
         "evidenceBundleDigest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
         "evidenceReference": "https://example.invalid/gauntlet-preview/fsm-api",
         "pipelineAttemptId": "preview-only",
-        "stageAttemptId": "preview-fsm-api"
+        "stageAttemptId": "preview-fsm-api",
+        "candidateIdentityDigest": "sha256:884a1ff9934f530e6a47b6b9e3d20445d1e6525cc8d01b800c556fc162f14b89"
       }
     },
     {
@@ -57,7 +58,8 @@
         "evidenceBundleDigest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
         "evidenceReference": "https://example.invalid/gauntlet-preview/gui-core",
         "pipelineAttemptId": "preview-only",
-        "stageAttemptId": "preview-gui-core"
+        "stageAttemptId": "preview-gui-core",
+        "candidateIdentityDigest": "sha256:fd1adb920980a36ab8b466cc4b7d9dd67c223494cb797c006e2ae957b07839af"
       }
     },
     {
@@ -86,7 +88,8 @@
         "evidenceBundleDigest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
         "evidenceReference": "https://example.invalid/gauntlet-preview/gui-wpf",
         "pipelineAttemptId": "preview-only",
-        "stageAttemptId": "preview-gui-wpf"
+        "stageAttemptId": "preview-gui-wpf",
+        "candidateIdentityDigest": "sha256:69ec20b92cce7e1398ba7b8292231e0a9262756fd6556a872b9b9186093c099e"
       }
     },
     {
@@ -115,7 +118,8 @@
         "evidenceBundleDigest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
         "evidenceReference": "https://example.invalid/gauntlet-preview/physics",
         "pipelineAttemptId": "preview-only",
-        "stageAttemptId": "preview-physics"
+        "stageAttemptId": "preview-physics",
+        "candidateIdentityDigest": "sha256:9ebec6320ff5d986be3178411f8bfd2f4192c17ea30d4f47aafd45bf9491dd7c"
       }
     },
     {
@@ -162,7 +166,8 @@
         "evidenceBundleDigest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
         "evidenceReference": "https://example.invalid/gauntlet-preview/serialization",
         "pipelineAttemptId": "preview-only",
-        "stageAttemptId": "preview-serialization"
+        "stageAttemptId": "preview-serialization",
+        "candidateIdentityDigest": "sha256:4bc059d73c01b2ec703e92e68f56075a9d9bdfc08e57b04a40b154657de76944"
       }
     }
   ]
