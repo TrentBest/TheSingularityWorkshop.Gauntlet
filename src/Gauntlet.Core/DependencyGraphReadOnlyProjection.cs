@@ -102,7 +102,7 @@ public sealed record DependencyStageReadOnlyProjection(
     IReadOnlyList<string> UpstreamStageIds,
     DependencyEvidenceState? EvidenceValidationState,
     string? EvidenceProfileId,
-    string? EvidenceRunId,
+    string? EvidenceProviderRunId,
     string? EvidenceProviderId,
     string? EvidenceReportDigest,
     string? EvidenceCandidateIdentityDigest)
@@ -120,7 +120,7 @@ public sealed record DependencyStageReadOnlyProjection(
             Array.AsReadOnly((stage.UpstreamStageIds ?? Array.Empty<string>()).OrderBy(id => id, StringComparer.Ordinal).ToArray()),
             stage.Evidence?.ValidationState,
             stage.Evidence?.ProfileId,
-            stage.Evidence?.RunId,
+            stage.Evidence?.ProviderRunId,
             stage.Evidence?.ProviderId,
             stage.Evidence?.ReportDigest,
             stage.Evidence?.CandidateIdentityDigest);
