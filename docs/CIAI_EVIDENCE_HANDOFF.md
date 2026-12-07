@@ -34,7 +34,11 @@ The optional `CiAi.WithGauntlet()` registration is declarative discovery/configu
 | `ArtifactDigest` | Provider-observed digest of the exact candidate artifact or manifest being tested |
 | `ManifestDigest` | Digest of the immutable campaign/profile manifest when the stage contract requires it |
 | `DependencyStageEvidence.ProfileId/Version/Digest` | Exact profile selected for the run and independently matched to the report |
-| `RunId` | Exact provider workflow run identifier, bound together with its attempt |
+| `ProviderRunId` | Exact provider workflow run identifier observed independently by CiAi |
+| `ProviderRunAttempt` | One-based attempt number for that provider workflow run; must not be inferred from the run ID |
+| `GauntletVersion` | Exact Gauntlet runner implementation version recorded in the report and checked against trusted release/source identity |
+| `GauntletRunId` | Exact campaign run identity from the immutable Gauntlet report |
+| `GauntletRunAttempt` | One-based campaign attempt number from that report; distinct from the provider workflow attempt |
 | `ReportDigest` | Independently recomputed digest of the immutable Gauntlet report |
 | `ProviderId` | Registered and authenticated provider identity; a string supplied by the report is not authentication |
 | `EvidenceBundleDigest` | Provider-observed digest of the complete evidence bundle, including the receipt where required |
@@ -55,7 +59,7 @@ The current CiAi development branch already supplies several of the independent 
 - `ArtifactManifest` binds a provider-published artifact to repository, source SHA, artifact identity/version, digest, media type, size, retrieval URI, expiry, and optional provider run identity. `ArtifactReceiptAcknowledgement.VerifyAgainst` checks the consumer receipt against that manifest. This correlation is not, by itself, proof of a cryptographic issuer signature or a Gauntlet host receipt.
 - `FileArtifactReceiptLedger` and the v2 workflow-evidence outbox provide local durable receipt/delivery and deduplication mechanisms. They are not a remote multi-repository evidence collector.
 
-These existing contracts give the adapter exact provider-run/job evidence, tested-checkout identity, and content-addressed artifact/receipt facts. The remaining integration work is a deliberate composition step: retrieve the exact Gauntlet report and qualified host receipt, independently validate their profile/candidate/attempt bindings, and only then construct the Gauntlet stage snapshot consumed by the read-only projection. No existing CiAi packet or artifact receipt should be relabeled as a Gauntlet report, host isolation attestation, or issuer signature.
+These existing contracts give the adapter exact provider-run/job evidence including its attempt, tested-checkout identity, and content-addressed artifact/receipt facts. The Gauntlet report contributes a separate campaign run ID/attempt and runner version; neither identity may be substituted for the provider workflow run. The remaining integration work is a deliberate composition step: retrieve the exact Gauntlet report and qualified host receipt, independently validate their profile/candidate/attempt bindings, and only then construct the Gauntlet stage snapshot consumed by the read-only projection. No existing CiAi packet or artifact receipt should be relabeled as a Gauntlet report, host isolation attestation, or issuer signature.
 
 ## Stage-state mapping
 
