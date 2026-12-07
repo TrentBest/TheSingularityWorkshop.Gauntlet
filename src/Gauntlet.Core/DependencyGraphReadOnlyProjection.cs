@@ -102,6 +102,8 @@ public sealed record DependencyStageReadOnlyProjection(
     IReadOnlyList<string> UpstreamStageIds,
     DependencyEvidenceState? EvidenceValidationState,
     string? EvidenceProfileId,
+    int? EvidenceProfileVersion,
+    string? EvidenceProfileDigest,
     string? EvidenceProviderRunId,
     int? EvidenceProviderRunAttempt,
     string? EvidenceGauntletVersion,
@@ -109,6 +111,7 @@ public sealed record DependencyStageReadOnlyProjection(
     int? EvidenceGauntletRunAttempt,
     string? EvidenceProviderId,
     string? EvidenceReportDigest,
+    string? EvidenceBundleDigest,
     string? EvidenceCandidateIdentityDigest)
 {
     internal static DependencyStageReadOnlyProjection From(DependencyStage stage) =>
@@ -124,6 +127,8 @@ public sealed record DependencyStageReadOnlyProjection(
             Array.AsReadOnly((stage.UpstreamStageIds ?? Array.Empty<string>()).OrderBy(id => id, StringComparer.Ordinal).ToArray()),
             stage.Evidence?.ValidationState,
             stage.Evidence?.ProfileId,
+            stage.Evidence?.ProfileVersion,
+            stage.Evidence?.ProfileDigest,
             stage.Evidence?.ProviderRunId,
             stage.Evidence?.ProviderRunAttempt,
             stage.Evidence?.GauntletVersion,
@@ -131,5 +136,6 @@ public sealed record DependencyStageReadOnlyProjection(
             stage.Evidence?.GauntletRunAttempt,
             stage.Evidence?.ProviderId,
             stage.Evidence?.ReportDigest,
+            stage.Evidence?.EvidenceBundleDigest,
             stage.Evidence?.CandidateIdentityDigest);
 }
