@@ -78,8 +78,13 @@ public sealed class DependencyGraphEvaluatorTests
             Candidate = valid.Candidate with { SourceCommitSha = "cccccccccccccccccccccccccccccccccccccccc" }
         };
         var graph = Graph(changedCandidate);
+        var missingBinding = Graph(valid with
+        {
+            Evidence = valid.Evidence! with { CandidateIdentityDigest = null }
+        });
 
         Assert.False(DependencyGraphEvaluator.Validate(graph).IsValid);
+        Assert.False(DependencyGraphEvaluator.Validate(missingBinding).IsValid);
     }
 
     [Fact]
