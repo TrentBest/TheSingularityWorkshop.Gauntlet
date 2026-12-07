@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "snapshotId": "preview-fixture-v1",
-  "snapshotDigest": "sha256:6ad40a45681b6e403bb3faee54cc153167e3d45b0d8200655bd486dc4133c619",
+  "snapshotDigest": "sha256:afc46c9c92d422f387d19de56c8cc3366801b88ef624d9d803162d386482ba03",
   "pipelineAttemptId": "preview-only",
   "stages": [
     {
@@ -21,7 +21,7 @@
         "profileId": "preview",
         "profileVersion": 1,
         "profileDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-        "runId": "preview-fsm-api",
+        "providerRunId": "preview-fsm-api",
         "reportDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa2",
         "providerId": "preview-only",
         "validationState": 2,
@@ -29,6 +29,10 @@
         "evidenceReference": "https://example.invalid/gauntlet-preview/fsm-api",
         "pipelineAttemptId": "preview-only",
         "stageAttemptId": "preview-fsm-api",
+        "providerRunAttempt": 1,
+        "gauntletVersion": "preview-v1",
+        "gauntletRunId": "gauntlet-fsm-api",
+        "gauntletRunAttempt": 1,
         "candidateIdentityDigest": "sha256:884a1ff9934f530e6a47b6b9e3d20445d1e6525cc8d01b800c556fc162f14b89"
       }
     },
@@ -51,7 +55,7 @@
         "profileId": "preview",
         "profileVersion": 1,
         "profileDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-        "runId": "preview-gui-core",
+        "providerRunId": "preview-gui-core",
         "reportDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa4",
         "providerId": "preview-only",
         "validationState": 2,
@@ -59,6 +63,10 @@
         "evidenceReference": "https://example.invalid/gauntlet-preview/gui-core",
         "pipelineAttemptId": "preview-only",
         "stageAttemptId": "preview-gui-core",
+        "providerRunAttempt": 1,
+        "gauntletVersion": "preview-v1",
+        "gauntletRunId": "gauntlet-gui-core",
+        "gauntletRunAttempt": 1,
         "candidateIdentityDigest": "sha256:fd1adb920980a36ab8b466cc4b7d9dd67c223494cb797c006e2ae957b07839af"
       }
     },
@@ -81,7 +89,7 @@
         "profileId": "preview",
         "profileVersion": 1,
         "profileDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-        "runId": "preview-gui-wpf",
+        "providerRunId": "preview-gui-wpf",
         "reportDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa8",
         "providerId": "preview-only",
         "validationState": 2,
@@ -89,6 +97,10 @@
         "evidenceReference": "https://example.invalid/gauntlet-preview/gui-wpf",
         "pipelineAttemptId": "preview-only",
         "stageAttemptId": "preview-gui-wpf",
+        "providerRunAttempt": 1,
+        "gauntletVersion": "preview-v1",
+        "gauntletRunId": "gauntlet-gui-wpf",
+        "gauntletRunAttempt": 1,
         "candidateIdentityDigest": "sha256:69ec20b92cce7e1398ba7b8292231e0a9262756fd6556a872b9b9186093c099e"
       }
     },
@@ -111,7 +123,7 @@
         "profileId": "preview",
         "profileVersion": 1,
         "profileDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-        "runId": "preview-physics",
+        "providerRunId": "preview-physics",
         "reportDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa11",
         "providerId": "preview-only",
         "validationState": 2,
@@ -119,6 +131,10 @@
         "evidenceReference": "https://example.invalid/gauntlet-preview/physics",
         "pipelineAttemptId": "preview-only",
         "stageAttemptId": "preview-physics",
+        "providerRunAttempt": 1,
+        "gauntletVersion": "preview-v1",
+        "gauntletRunId": "gauntlet-physics",
+        "gauntletRunAttempt": 1,
         "candidateIdentityDigest": "sha256:9ebec6320ff5d986be3178411f8bfd2f4192c17ea30d4f47aafd45bf9491dd7c"
       }
     },
@@ -159,7 +175,7 @@
         "profileId": "preview",
         "profileVersion": 1,
         "profileDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-        "runId": "preview-serialization",
+        "providerRunId": "preview-serialization",
         "reportDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa6",
         "providerId": "preview-only",
         "validationState": 2,
@@ -167,6 +183,10 @@
         "evidenceReference": "https://example.invalid/gauntlet-preview/serialization",
         "pipelineAttemptId": "preview-only",
         "stageAttemptId": "preview-serialization",
+        "providerRunAttempt": 1,
+        "gauntletVersion": "preview-v1",
+        "gauntletRunId": "gauntlet-serialization",
+        "gauntletRunAttempt": 1,
         "candidateIdentityDigest": "sha256:4bc059d73c01b2ec703e92e68f56075a9d9bdfc08e57b04a40b154657de76944"
       }
     }
