@@ -33,6 +33,10 @@ public sealed class DependencyGraphReadOnlyProjectionTests
             DependencyEvidenceState.Accepted, Digest,
             "https://example.invalid/private-evidence", "pipeline-attempt-1", "attempt-core")
         {
+            ProviderRunAttempt = 2,
+            GauntletVersion = "preview-v1",
+            GauntletRunId = "gauntlet-run-42",
+            GauntletRunAttempt = 3,
             CandidateIdentityDigest = DependencyGraphSnapshotIntegrity.ComputeCandidateIdentityDigest(source.Candidate)
         };
         var graph = Graph(source with { Evidence = evidence });
@@ -43,7 +47,7 @@ public sealed class DependencyGraphReadOnlyProjectionTests
 
         Assert.Equal(DependencyEvidenceState.Accepted, stage.EvidenceValidationState);
         Assert.Equal("profile-a", stage.EvidenceProfileId);
-        Assert.Equal("run-42", stage.EvidenceRunId);
+        Assert.Equal("run-42", stage.EvidenceProviderRunId);
         Assert.Equal("github-actions", stage.EvidenceProviderId);
         Assert.Equal(Digest, stage.EvidenceReportDigest);
         Assert.Equal(evidence.CandidateIdentityDigest, stage.EvidenceCandidateIdentityDigest);
