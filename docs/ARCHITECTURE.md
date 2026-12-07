@@ -163,7 +163,7 @@ Persist bounded logs and artifacts with size limits. Redact secrets before evide
 
 The version-1 receipt uses ES256 (ECDSA P-256/SHA-256, P1363) with a strict 64-byte base64url wire value. `Gauntlet.Core` builds the exact canonical, domain-separated signature payload; `Gauntlet.Security` verifies it against an injected trust store with exact key/provider/host binding, key validity, and revocation checks. The trust store and provider key lifecycle are host/operator-owned and are not implemented by Gauntlet yet. See [HOST_SIGNATURE_PROFILE.md](HOST_SIGNATURE_PROFILE.md).
 
-## 11. Non-goals
+## 12. Non-goals
 
 - Replacing ordinary unit, integration, compatibility, or performance tests.
 - Claiming that finite probes prove software is defect-free or secure.
