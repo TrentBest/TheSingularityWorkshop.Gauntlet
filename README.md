@@ -51,7 +51,7 @@ Exact candidate + artifact/manifest digest
         Versioned campaign profile
                  |
                  v
-     Bounded, isolated adversarial probes
+     Bounded Gauntlet-owned probes (currently in-process)
                  |
                  v
       Findings + invariant outcomes
@@ -100,21 +100,13 @@ See the [Badge Specification](docs/BADGE_SPEC.md).
 
 ## 🟪 05 — Build the proving ground
 
-This repository is being established. The implementation sequence is:
+The current `development` line contains versioned campaign/run/finding contracts, deterministic weighted evaluation, comparable history aggregation, report integrity, a sequential in-process probe runner, a harmless vulnerable fixture, strict host-receipt wire contracts, ES256 verification against an injected process-local trust snapshot, and GUI.SVG-backed badge contracts.
 
-1. Initial versioned campaign/run/finding contracts and deterministic evaluator are implemented in src/Gauntlet.Core.
-2. Weighted scoring and profile-comparable history metrics are implemented and under contract testing.
-3. GUI.SVG badge generation and four state fixtures are CI-verified.
-4. Canonical report digest and integrity validation are implemented in RunReportIntegrity.
-5. Deterministic probe interface and isolated runner.
-6. Deliberately vulnerable fixture and replay tests.
-7. Read-only/advisory CiAi provider integration.
-8. Evidence-backed adoption by selected MicroBundles and Experiences.
+**Important execution boundary:** the current probe runner executes only Gauntlet-owned probe implementations in-process. Its elapsed-time check is cooperative; it is not a sandbox, hard timeout, resource boundary, or permission to execute candidate-supplied code. Candidate-controlled execution stays disabled until a host-owned isolation adapter and its independently observed controls are qualified.
 
-Track the work in [Gauntlet #1](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/issues/1) and the coordinated [CiAi integration issue #71](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/71). Release completion is governed by the [living release checklist](docs/RELEASE_READINESS.md).
+The next integration slice is the dependency machine proposed in [draft PR #8](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/pull/8): deterministic dependency evaluation, candidate-bound evidence projection, and an illustrative visitor chamber. That work is still on its feature branch and is not represented as merged or deployed. The production provider handoff and CiAi's independent validation remain separate gates.
 
-No merge, publication, release, deployment, protected-branch mutation, or authorization-gate weakening is implied by a passing campaign. Existing human approval remains authoritative.
-
+Track domain work in [Gauntlet #1](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/issues/1), the coordinated [CiAi integration issue #71](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/71), and [StoryBuilder's shared-universe coordination issue #21](https://github.com/TrentBest/StoryBuilder/issues/21). Release completion is governed by the [living release checklist](docs/RELEASE_READINESS.md).
 ---
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
