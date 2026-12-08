@@ -5,10 +5,25 @@
 **Current release state:** `NOT READY`  
 **Final owner review:** `NOT REQUESTED`  
 **Publication authorization:** `NOT GRANTED`  
-**Last reviewed:** 2026-11-23
+**Last reviewed:** 2026-12-08
 
 > [!IMPORTANT]
 > Completing this checklist does not authorize a merge, NuGet publication, GitHub release, deployment, or any other privileged action. The owner must review the exact release candidate and explicitly authorize publication. No automation, passing test, badge, score, or agent may infer that authorization.
+
+## Current readiness snapshot — 2026-12-08
+
+**Release state remains `NOT READY`.** No owner review has been requested, no publication authorization has been granted, and no package publication, merge, Pages deployment, or candidate-controlled execution is claimed.
+
+**Active implementation line:** `development` at `c8f479fc41fd5678e1086d7a72256bb84998f247`. Current development checks include successful [core contracts](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/47475761142), [GUI.SVG badge contracts](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/47475761126), and [Pages artifact validation](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/47475761385). The Pages workflow's deploy job is gated behind an explicit `workflow_dispatch` with `deploy=true`; artifact validation is not deployment.
+
+**Branch policy is not compliant:** the current branch inventory is `development`, `master`, and `feature/dependency-machine-integration`. Draft [PR #8](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/pull/8) contains the dependency-machine integration and its dedicated Pages chamber. Its core, GUI.SVG, Pages artifact/contract, and SURPS checks passed at the PR head; the Pages deploy job was skipped. Its Sith permanent-branch-policy check failed because the feature branch remains alongside the two canonical branches. Branch reconciliation/deletion remains owner-controlled; do not delete the branch or merge the PR as a shortcut.
+
+**Dependency-machine status:** the evaluator, candidate-identity digest binding, read-only projection, fixtures, validation scripts, and proposed chamber described by PR #8 are present on that PR's feature branch, not yet part of `development`. The fixtures and chamber are explicitly illustrative preview content, not live pipeline telemetry or proof of a production campaign. StoryBuilder owns shared narrative canon and visitor continuity; Gauntlet owns trial/evaluation semantics and evidence. See [StoryBuilder coordination issue #21](https://github.com/TrentBest/StoryBuilder/issues/21) and [Gauntlet PR #8](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/pull/8).
+
+**Production blockers remain:** no qualified disposable-VM/strong-isolation host adapter or OS-level adversarial qualification; no production provider evidence handoff or CiAi independent validation; no durable production trust-store/key lifecycle or replay ledger; no final first-release scope/package dossier; and no owner publication authorization. Candidate-controlled execution remains disabled. A valid receipt signature would authenticate bytes, not prove that host controls were enforced.
+
+The detailed gate checklists below remain authoritative. The prior dated snapshot has been retained as historical context and must not be read as current branch inventory or current workflow status.
+
 
 ## Current readiness snapshot — 2026-11-23
 
