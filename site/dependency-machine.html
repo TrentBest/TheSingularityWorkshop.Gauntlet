@@ -28,7 +28,7 @@
     .graph{position:relative;min-height:420px;padding:25px 24px 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,1fr);gap:15px;align-items:center}
     .track{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
     .track path{fill:none;stroke:#a5bac866;stroke-width:2;stroke-dasharray:5 7}.track .active{stroke:#e4ad55aa;stroke-width:2.5;stroke-dasharray:none}
-    .stage{position:relative;z-index:1;min-width:0;min-height:104px;padding:12px 10px 10px;background:linear-gradient(155deg,#2a3c47,#17242d);border:1px solid #71818d88;box-shadow:0 10px 24px #0007;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+    .stage{position:relative;z-index:1;min-width:0;min-height:104px;padding:12px 10px 10px;background:linear-gradient(155deg,#2a3c47,#17242d);border:1px solid #71818d88;box-shadow:0 10px 24px #0007;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:inherit;color:inherit;cursor:pointer;appearance:none}.stage[aria-pressed=true]{border-color:var(--amber);box-shadow:0 0 0 2px #e4ad5530,0 12px 28px #0009}.stage:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
     .stage:after{content:"";position:absolute;inset:4px;border:1px solid #ffffff0b;pointer-events:none}
     .stage .kind{font-size:.53rem;letter-spacing:.15em;text-transform:uppercase;color:var(--amber)}
     .stage b{font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;overflow-wrap:anywhere}
@@ -47,7 +47,7 @@
     .knight:after{content:"";position:absolute;top:10px;left:4px;width:13px;height:15px;background:linear-gradient(90deg,#8b9ba7,#d2dbe0,#70818d);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
     .side{display:flex;flex-direction:column;gap:12px}
     .panel{border:1px solid var(--line);background:linear-gradient(150deg,#253640ed,#17232cf2);padding:16px;box-shadow:0 12px 32px #0005}
-    .panel h2{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;margin:0 0 12px}
+    .panel h2{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;margin:0 0 12px}.inspector .readout b{max-width:62%;text-align:right;overflow-wrap:anywhere}.inspector .detail{font-size:.72rem;line-height:1.55;color:#c2cdd4;margin:10px 0 0}.inspector .micro{display:block;margin-bottom:8px}
     .panel p{font-size:.75rem;line-height:1.55;color:#c2cdd4;margin:8px 0}
     .readout{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #ffffff14;font-size:.68rem}.readout span{color:var(--muted)}.readout b{color:var(--amber);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase}
     .state-list{display:grid;gap:8px}.state{display:grid;grid-template-columns:9px 1fr;gap:9px;align-items:start;font-size:.68rem;color:#c4ced5}.dot{width:7px;height:7px;margin-top:3px;border-radius:50%;background:var(--blue)}.dot.pass{background:var(--green)}.dot.fail{background:var(--red)}.dot.warn{background:var(--amber)}.dot.lock{background:#a78bfa}
@@ -79,12 +79,12 @@
           <path d="M120 210 L365 210"/>
           <path d="M120 210 L365 330 L860 210"/>
         </svg>
-        <article class="stage s0"><div class="apparatus"><div class="gear"></div></div><span class="kind">Foundation</span><b>FSM_API</b><small>Root · no upstream</small></article>
-        <article class="stage s1"><div class="apparatus"><div class="hammer"></div></div><span class="kind">Framework</span><b>GUI.Core</b><small>Requires FSM_API</small></article>
-        <article class="stage s2"><div class="apparatus"><div class="crusher"></div></div><span class="kind">Adapter</span><b>GUI.WPF</b><small>Requires GUI.Core</small></article>
-        <article class="stage s3"><div class="apparatus"><div class="gear"></div></div><span class="kind">Parallel branch</span><b>Physics</b><small>Requires FSM_API</small></article>
-        <article class="stage s4"><div class="apparatus"><div class="gear"></div></div><span class="kind">Serialization</span><b>FSM_Serialization</b><small>Requires FSM_API</small></article>
-        <article class="stage s5"><div class="apparatus"><div class="gate"></div></div><span class="kind">Join · all inputs</span><b>Renderer</b><small>Requires GUI.WPF + Serialization</small></article>
+        <button type="button" class="stage s0" data-stage="fsm-api" aria-pressed="false"><div class="apparatus"><div class="gear"></div></div><span class="kind">Foundation</span><b>FSM_API</b><small>Root · no upstream</small></button>
+        <button type="button" class="stage s1" data-stage="gui-core" aria-pressed="false"><div class="apparatus"><div class="hammer"></div></div><span class="kind">Framework</span><b>GUI.Core</b><small>Requires FSM_API</small></button>
+        <button type="button" class="stage s2" data-stage="gui-wpf" aria-pressed="false"><div class="apparatus"><div class="crusher"></div></div><span class="kind">Adapter</span><b>GUI.WPF</b><small>Requires GUI.Core</small></button>
+        <button type="button" class="stage s3" data-stage="physics" aria-pressed="false"><div class="apparatus"><div class="gear"></div></div><span class="kind">Parallel branch</span><b>Physics</b><small>Requires FSM_API</small></button>
+        <button type="button" class="stage s4" data-stage="serialization" aria-pressed="false"><div class="apparatus"><div class="gear"></div></div><span class="kind">Serialization</span><b>FSM_Serialization</b><small>Requires FSM_API</small></button>
+        <button type="button" class="stage s5" data-stage="renderer" aria-pressed="false"><div class="apparatus"><div class="gate"></div></div><span class="kind">Join · all inputs</span><b>Renderer</b><small>Requires GUI.WPF + Serialization</small></button>
         <span class="knight" aria-hidden="true"></span>
       </div>
     </section>
@@ -96,6 +96,16 @@
         <div class="readout"><span>Snapshot</span><b>Immutable · v1</b></div>
         <div class="readout"><span>Projection</span><b>Read only</b></div>
         <p class="rule">A green stage is not permission. The renderer presents a validated projection; CiAi independently authenticates evidence, schedules work, and evaluates policy.</p>
+      </section>
+      <section class="panel inspector" aria-labelledby="stage-inspector-title" aria-live="polite">
+        <span class="micro">Interactive preview · no live telemetry</span>
+        <h2 id="stage-inspector-title">Stage inspector</h2>
+        <div class="readout"><span>Selected stage</span><b id="inspect-name">FSM_API</b></div>
+        <div class="readout"><span>Dependency role</span><b id="inspect-role">Foundation</b></div>
+        <div class="readout"><span>Declared upstream</span><b id="inspect-upstream">None · root node</b></div>
+        <div class="readout"><span>Candidate identity</span><b id="inspect-candidate">TrentBest/FSM_API</b></div>
+        <p class="detail" id="inspect-detail">The root contract. Downstream stages may begin only after the exact upstream stage attempt is independently accepted. This is explanatory fixture data, not a live evaluation.</p>
+        <noscript><p class="detail">Interactive selection requires JavaScript. The complete six-stage topology and its dependency labels remain visible above.</p></noscript>
       </section>
       <section class="panel">
         <h2>Eight distinct states</h2>
@@ -122,5 +132,63 @@
   </main>
   <footer><span>Gauntlet · dependency machine / mechanical preview</span><span>Structure is illustrative · exact source and evidence remain authoritative</span><a href="https://trentbest.github.io/StoryBuilder/">Return to the StoryBuilder Archive ↗</a></footer>
 </div>
+  <script>
+    (() => {
+      const stages = {
+        "fsm-api": {
+          name: "FSM_API", role: "Foundation", upstream: "None · root node",
+          candidate: "TrentBest/FSM_API",
+          detail: "The root contract. Downstream stages may begin only after the exact upstream stage attempt is independently accepted. This is explanatory fixture data, not a live evaluation."
+        },
+        "gui-core": {
+          name: "GUI.Core", role: "Framework", upstream: "FSM_API",
+          candidate: "TrentBest/TheSingularityWorkshop.GUI",
+          detail: "The core GUI framework consumes the FSM_API foundation. A successful downstream result must bind to the exact source and artifact identity for both the candidate and its pinned prerequisite."
+        },
+        "gui-wpf": {
+          name: "GUI.WPF", role: "Desktop adapter", upstream: "GUI.Core",
+          candidate: "TrentBest/TheSingularityWorkshop.GUI",
+          detail: "The WPF adapter is downstream of GUI.Core. It cannot pass merely because an unrelated branch or newer package version passed."
+        },
+        "physics": {
+          name: "Physics", role: "Parallel branch", upstream: "FSM_API",
+          candidate: "TrentBest/TheSingularityWorkshop.Physics",
+          detail: "Physics is an independent branch from the foundation. A failure here does not retroactively fail GUI.Core, but any stage that declares Physics as an upstream remains blocked until it passes."
+        },
+        "serialization": {
+          name: "FSM_Serialization", role: "Serialization branch", upstream: "FSM_API",
+          candidate: "TrentBest/FSM_Serialization",
+          detail: "Serialization proceeds independently from the foundation. Its immutable artifact and manifest identity must be pinned before a downstream consumer can use it."
+        },
+        "renderer": {
+          name: "Renderer", role: "Join · all inputs", upstream: "GUI.WPF + FSM_Serialization",
+          candidate: "TrentBest/TheSingularityWorkshop.Renderer",
+          detail: "The join is eligible only after both declared upstream attempts pass. One green input cannot compensate for a missing, stale, invalid, or untrusted second input."
+        }
+      };
+      const fields = {
+        name: document.getElementById("inspect-name"),
+        role: document.getElementById("inspect-role"),
+        upstream: document.getElementById("inspect-upstream"),
+        candidate: document.getElementById("inspect-candidate"),
+        detail: document.getElementById("inspect-detail")
+      };
+      const buttons = [...document.querySelectorAll("[data-stage]")];
+      function inspect(id) {
+        const stage = stages[id];
+        if (!stage) return;
+        for (const button of buttons)
+          button.setAttribute("aria-pressed", String(button.dataset.stage === id));
+        fields.name.textContent = stage.name;
+        fields.role.textContent = stage.role;
+        fields.upstream.textContent = stage.upstream;
+        fields.candidate.textContent = stage.candidate;
+        fields.detail.textContent = stage.detail;
+      }
+      for (const button of buttons)
+        button.addEventListener("click", () => inspect(button.dataset.stage));
+      inspect("fsm-api");
+    })();
+  </script>
 </body>
 </html>
