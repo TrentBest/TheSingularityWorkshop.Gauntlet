@@ -2,8 +2,9 @@ namespace TheSingularityWorkshop.Gauntlet;
 
 /// <summary>Fail-closed resource ceilings for the schema-v1 dependency graph contract.</summary>
 /// <remarks>
-/// These limits bound graph work before canonical serialization, hashing, sorting, or DAG evaluation.
-/// They are contract limits, not tuning hints; changing them requires a schema/compatibility review.
+/// Collection and identifier ceilings are checked before canonical serialization, sorting, and DAG evaluation.
+/// The encoded-byte ceiling is checked on the bounded canonical payload before hashing. These are contract
+/// limits, not tuning hints; changing them requires a schema/compatibility review.
 /// </remarks>
 internal static class DependencyGraphResourceLimits
 {
