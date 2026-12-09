@@ -406,6 +406,26 @@ public sealed class DependencyGraphEvaluatorTests
         Assert.Contains("oversized identifier or reference", validation.Errors[0]);
     }
 
+
+    [Fact]
+    public void Rejects_oversized_evidence_references_before_digest_work()
+    {
+        var stage = Stage("core", status: DependencyStageStatus.Passed);
+        var evidence = stage.Evidence! with
+        {
+            EvidenceReference = "https://example.invalid/" + new string('x', 2049)
+        };
+        var snapshot = new DependencyGraphSnapshot(
+            DependencyGraphSnapshot.CurrentSchemaVersion, "snapshot-1", "not-computed", "pipeline-attempt-1",
+            new[] { stage with { Evidence = evidence } });
+
+        var validation = DependencyGraphEvaluator.Validate(snapshot);
+
+        Assert.False(validation.IsValid);
+        Assert.Single(validation.Errors);
+        Assert.Contains("oversized identifier or reference", validation.Errors[0]);
+    }
+
     [Fact]
     public void Bounds_validation_diagnostics_for_many_malformed_stages()
     {
