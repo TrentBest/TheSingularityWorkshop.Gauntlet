@@ -226,7 +226,7 @@ This is deliberately **NOT READY**. Passing unit/integration tests and badges do
 Add one row per material gate result. Prefer immutable commit SHAs and workflow run URLs over branch names or screenshots.
 
 | Date (UTC) | Gate / item | Result | Commit SHA | Evidence |
-| 2026-12-09 | Dependency graph resource hardening | Implemented on draft PR branch; boundary tests authored; fresh CI pending | `0807d4d18126db11e14fa109a2dde23a2fc230f5` (branch head) | [Gauntlet issue #4 hardening record](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/issues/4#issuecomment-7544483718); [StoryBuilder coordination](https://github.com/TrentBest/StoryBuilder/issues/18#issuecomment-7544528549) |
+| 2026-12-09 | Dependency graph resource hardening | Implemented on draft PR branch; boundary tests authored; fresh CI pending | `1915839cf19bc65fd81530e40e155000b7d4648a` (boundary-test checkpoint) | [Gauntlet issue #4 hardening record](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/issues/4#issuecomment-7544483718); [StoryBuilder coordination](https://github.com/TrentBest/StoryBuilder/issues/18#issuecomment-7544528549) |
 |---|---|---|---|---|
 | 2026-11-15 | Core contract baseline | Existing implementation; prior CI evidence recorded | `035e836731d0549ba49ee94f379237bcc0597ce8` (docs-only follow-up) | [Core workflow baseline](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/43680994913) — 24 passed, 0 failed, 0 skipped at that recorded run |
 | 2026-11-15 | Badge generation and fixtures | Passed at recorded run | `035e836731d0549ba49ee94f379237bcc0597ce8` | [Badge workflow baseline](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/actions/runs/43680994906) |
