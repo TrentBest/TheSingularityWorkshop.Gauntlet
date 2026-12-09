@@ -35,8 +35,10 @@ public static class DependencyGraphSnapshotIntegrity
     public static string SerializeCanonical(DependencyGraphSnapshot snapshot)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
-        if (snapshot.Stages is null || snapshot.Stages.Any(stage => stage is null))
-            throw new InvalidOperationException("A dependency graph must contain a non-null stage collection.");
+        if (!DependencyGraphResourceLimits.TryValidate(snapshot, out var resourceError))
+            throw new InvalidOperationException(resourceError);
+        if (snapshot.Stages.Any(stage => stage is null))
+            throw new InvalidOperationException("A dependency graph must contain a non-null stage entry.");
 
         var canonical = snapshot with
         {
@@ -53,13 +55,18 @@ public static class DependencyGraphSnapshotIntegrity
                 .ToArray()
         };
 
-        return JsonSerializer.Serialize(canonical, SerializerOptions);
+        var json = JsonSerializer.Serialize(canonical, SerializerOptions);
+        if (Encoding.UTF8.GetByteCount(json) > DependencyGraphResourceLimits.MaxCanonicalSnapshotBytes)
+            throw new InvalidOperationException(
+                $"Dependency graph resource limit: canonical snapshot exceeds {DependencyGraphResourceLimits.MaxCanonicalSnapshotBytes} UTF-8 bytes.");
+        return json;
     }
 
     /// <summary>Computes the deterministic SHA-256 digest of one exact candidate identity.</summary>
     public static string ComputeCandidateIdentityDigest(DependencyCandidateIdentity candidate)
     {
         ArgumentNullException.ThrowIfNull(candidate);
+        DependencyGraphResourceLimits.EnsureCandidateIdentityWithinBounds(candidate);
         var bytes = Encoding.UTF8.GetBytes(JsonSerializer.Serialize(candidate, SerializerOptions));
         return "sha256:" + Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
     }
