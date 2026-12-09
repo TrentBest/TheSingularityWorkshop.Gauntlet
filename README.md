@@ -51,7 +51,7 @@ Exact candidate + artifact/manifest digest
         Versioned campaign profile
                  |
                  v
-     Bounded, isolated adversarial probes
+     Bounded Gauntlet-owned probes (currently in-process)
                  |
                  v
       Findings + invariant outcomes
@@ -83,7 +83,11 @@ The ownership boundaries are deliberate:
 
 ### Dependency machine
 
-The dependency machine models a pinned pipeline attempt as a version-1 directed acyclic graph. It validates stable stage and candidate identities, exact candidate-identity digests, artifact/profile/report digests, and explicit separate provider-workflow and Gauntlet-campaign run/attempt identities, and locally checked pipeline/stage-attempt bindings; computes deterministic topological order and fail-closed aggregate states; and exposes a presentation-safe read-only projection. The GUI.SVG chamber renders deterministic preview fixtures, not live pipeline evidence. CiAi remains responsible for provider authentication, scheduling, and gate policy. See the [dependency-machine contract](docs/DEPENDENCY_MACHINE.md), [CiAi evidence handoff](docs/CIAI_EVIDENCE_HANDOFF.md), and [mechanical preview chamber](site/dependency-machine.html).
+Draft PR #8 adds a version-1 directed acyclic graph for one pinned pipeline attempt. The contract binds exact candidate identities, provider workflow run/attempts, Gauntlet campaign run/attempts, pipeline/stage attempts, and evidence digests; it validates deterministic topological order, prerequisites, and fail-closed aggregate states. A read-only projection feeds the GUI.SVG chamber. The evaluator checks local structure and bindings, but CiAi must independently authenticate providers and correlate workflow evidence to the immutable Gauntlet report.
+
+The PR branch also defines schema-v1 resource ceilings: 256 stages, 4,096 total edges, 256-character identifier fields, 2,048-character evidence references, 2 MiB canonical UTF-8 snapshots, and 64 validation diagnostics. Stage/edge/identifier limits are checked before canonical serialization and graph traversal; the encoded-byte ceiling is checked after bounded serialization and before hashing. Boundary tests are authored, but fresh CI for the latest branch head is still pending.
+
+The chamber and its fixtures are deterministic teaching previews, not live pipeline telemetry. The dependency-machine implementation remains on this draft PR branch, not on development; it is not merged or deployed. Candidate-controlled execution remains disabled. See the [dependency-machine contract](docs/DEPENDENCY_MACHINE.md), [CiAi evidence handoff](docs/CIAI_EVIDENCE_HANDOFF.md), and [mechanical preview chamber](site/dependency-machine.html).
 
 See [Architecture](docs/ARCHITECTURE.md), [Run Contract](docs/RUN_CONTRACT.md), [SURPS Conformance Profile v1](docs/SURPS_CONFORMANCE_PROFILE_V1.md) ([schema](docs/schemas/surps-conformance-profile-v1.schema.json)), [SURPS participation and Hermit evidence boundary](docs/SURPS_PARTICIPATION.md) ([local catalogue](docs/books/index.md)), [Autonomous Development Pipeline](docs/AUTONOMOUS_DEVELOPMENT_PIPELINE.md), and the [local development guide](docs/DEVELOPMENT.md).
 
@@ -104,21 +108,13 @@ See the [Badge Specification](docs/BADGE_SPEC.md).
 
 ## 🟪 05 — Build the proving ground
 
-This repository is being established. The implementation sequence is:
+The current `development` line contains versioned campaign/run/finding contracts, deterministic weighted evaluation, comparable history aggregation, report integrity, a sequential in-process probe runner, a harmless vulnerable fixture, strict host-receipt wire contracts, ES256 verification against an injected process-local trust snapshot, and GUI.SVG-backed badge contracts.
 
-1. Initial versioned campaign/run/finding contracts and deterministic evaluator are implemented in src/Gauntlet.Core.
-2. Weighted scoring and profile-comparable history metrics are implemented and under contract testing.
-3. GUI.SVG badge generation and four state fixtures are CI-verified.
-4. Canonical report digest and integrity validation are implemented in RunReportIntegrity.
-5. Deterministic probe interface and isolated runner.
-6. Deliberately vulnerable fixture and replay tests.
-7. Read-only/advisory CiAi provider integration.
-8. Evidence-backed adoption by selected MicroBundles and Experiences.
+**Important execution boundary:** the current probe runner executes only Gauntlet-owned probe implementations in-process. Its elapsed-time check is cooperative; it is not a sandbox, hard timeout, resource boundary, or permission to execute candidate-supplied code. Candidate-controlled execution stays disabled until a host-owned isolation adapter and its independently observed controls are qualified.
 
-Track the work in [Gauntlet #1](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/issues/1) and the coordinated [CiAi integration issue #71](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/71). Release completion is governed by the [living release checklist](docs/RELEASE_READINESS.md).
+The dependency-machine integration is implemented on [draft PR #8](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/pull/8), including deterministic dependency evaluation, candidate-bound evidence projection, the illustrative visitor chamber, and the schema-v1 resource-boundary hardening described above. It remains on its feature branch, not merged or deployed. The production provider handoff and CiAi's independent validation remain separate gates.
 
-No merge, publication, release, deployment, protected-branch mutation, or authorization-gate weakening is implied by a passing campaign. Existing human approval remains authoritative.
-
+Track domain work in [Gauntlet #1](https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/issues/1), the coordinated [CiAi integration issue #71](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/71), and [StoryBuilder's shared-universe coordination issue #21](https://github.com/TrentBest/StoryBuilder/issues/21). Release completion is governed by the [living release checklist](docs/RELEASE_READINESS.md).
 ---
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
