@@ -11,18 +11,21 @@ public static class DependencyGraphEvaluator
     public static DependencyGraphValidation Validate(DependencyGraphSnapshot snapshot)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
+        if (!DependencyGraphResourceLimits.TryValidate(snapshot, out var resourceError))
+            return new DependencyGraphValidation(false, Array.AsReadOnly(new[] { resourceError }), Array.Empty<string>());
+
         var errors = new List<string>();
 
         if (snapshot.SchemaVersion != DependencyGraphSnapshot.CurrentSchemaVersion)
-            errors.Add($"Unsupported graph schema version: {snapshot.SchemaVersion}.");
+            AddError(errors, $"Unsupported graph schema version: {snapshot.SchemaVersion}.");
         if (string.IsNullOrWhiteSpace(snapshot.SnapshotId))
-            errors.Add("Snapshot ID is required.");
+            AddError(errors, "Snapshot ID is required.");
         if (!DependencyGraphSnapshotIntegrity.Verify(snapshot))
-            errors.Add("Snapshot digest is missing, malformed, or does not match canonical graph content.");
+            AddError(errors, "Snapshot digest is missing, malformed, or does not match canonical graph content.");
         if (string.IsNullOrWhiteSpace(snapshot.PipelineAttemptId))
-            errors.Add("Pipeline attempt ID is required.");
+            AddError(errors, "Pipeline attempt ID is required.");
         if (snapshot.Stages is null || snapshot.Stages.Count == 0)
-            errors.Add("At least one dependency stage is required.");
+            AddError(errors, "At least one dependency stage is required.");
 
         var stages = snapshot.Stages ?? [];
         var byId = new Dictionary<string, DependencyStage>(StringComparer.Ordinal);
@@ -30,18 +33,18 @@ public static class DependencyGraphEvaluator
         {
             if (stage is null)
             {
-                errors.Add("Stage collection contains a null entry.");
+                AddError(errors, "Stage collection contains a null entry.");
                 continue;
             }
 
             if (string.IsNullOrWhiteSpace(stage.StageId))
             {
-                errors.Add("Every stage requires a stable stage ID.");
+                AddError(errors, "Every stage requires a stable stage ID.");
                 continue;
             }
 
             if (!byId.TryAdd(stage.StageId, stage))
-                errors.Add($"Duplicate stage ID: {stage.StageId}.");
+                AddError(errors, $"Duplicate stage ID: {stage.StageId}.");
 
             ValidateStage(stage, snapshot.PipelineAttemptId, errors);
         }
@@ -52,18 +55,18 @@ public static class DependencyGraphEvaluator
             foreach (var upstreamId in stage.UpstreamStageIds ?? [])
             {
                 if (string.IsNullOrWhiteSpace(upstreamId))
-                    errors.Add($"Stage '{stage.StageId}' has an empty upstream stage ID.");
+                    AddError(errors, $"Stage '{stage.StageId}' has an empty upstream stage ID.");
                 else if (!seen.Add(upstreamId))
-                    errors.Add($"Stage '{stage.StageId}' repeats upstream stage '{upstreamId}'.");
+                    AddError(errors, $"Stage '{stage.StageId}' repeats upstream stage '{upstreamId}'.");
                 else if (string.Equals(stage.StageId, upstreamId, StringComparison.Ordinal))
-                    errors.Add($"Stage '{stage.StageId}' cannot depend on itself.");
+                    AddError(errors, $"Stage '{stage.StageId}' cannot depend on itself.");
                 else if (!byId.ContainsKey(upstreamId))
-                    errors.Add($"Stage '{stage.StageId}' references missing upstream stage '{upstreamId}'.");
+                    AddError(errors, $"Stage '{stage.StageId}' references missing upstream stage '{upstreamId}'.");
             }
         }
 
         if (!byId.Values.Any(stage => stage.Required))
-            errors.Add("At least one required dependency stage is required.");
+            AddError(errors, "At least one required dependency stage is required.");
 
         foreach (var stage in byId.Values)
         {
@@ -71,9 +74,9 @@ public static class DependencyGraphEvaluator
                 id => byId.TryGetValue(id, out var upstream) && upstream.Status == DependencyStageStatus.Passed);
 
             if (stage.Status == DependencyStageStatus.Blocked && prerequisitesPassed)
-                errors.Add($"Stage '{stage.StageId}' is marked blocked although every upstream stage passed.");
+                AddError(errors, $"Stage '{stage.StageId}' is marked blocked although every upstream stage passed.");
             else if (stage.Status != DependencyStageStatus.Blocked && !prerequisitesPassed)
-                errors.Add($"Stage '{stage.StageId}' must be blocked until every upstream stage passes.");
+                AddError(errors, $"Stage '{stage.StageId}' must be blocked until every upstream stage passes.");
         }
 
         var order = TopologicalOrder(byId, errors);
@@ -137,39 +140,39 @@ public static class DependencyGraphEvaluator
     {
         if (stage.Candidate is null)
         {
-            errors.Add($"Stage '{stage.StageId}' has no candidate identity.");
+            AddError(errors, $"Stage '{stage.StageId}' has no candidate identity.");
             return;
         }
 
         var candidate = stage.Candidate;
         if (!IsRepository(candidate.Repository))
-            errors.Add($"Stage '{stage.StageId}' has an invalid owner/repository identity.");
+            AddError(errors, $"Stage '{stage.StageId}' has an invalid owner/repository identity.");
         if (string.IsNullOrWhiteSpace(candidate.PackageId))
-            errors.Add($"Stage '{stage.StageId}' has no package identity.");
+            AddError(errors, $"Stage '{stage.StageId}' has no package identity.");
         if (!IsCommitSha(candidate.SourceCommitSha))
-            errors.Add($"Stage '{stage.StageId}' has an invalid source commit SHA.");
+            AddError(errors, $"Stage '{stage.StageId}' has an invalid source commit SHA.");
         if (!IsSha256(candidate.ArtifactDigest))
-            errors.Add($"Stage '{stage.StageId}' has an invalid artifact SHA-256 digest.");
+            AddError(errors, $"Stage '{stage.StageId}' has an invalid artifact SHA-256 digest.");
         if (candidate.ManifestDigest is not null && !IsSha256(candidate.ManifestDigest))
-            errors.Add($"Stage '{stage.StageId}' has an invalid manifest SHA-256 digest.");
+            AddError(errors, $"Stage '{stage.StageId}' has an invalid manifest SHA-256 digest.");
         if (string.IsNullOrWhiteSpace(stage.AttemptId))
-            errors.Add($"Stage '{stage.StageId}' has no attempt identity.");
+            AddError(errors, $"Stage '{stage.StageId}' has no attempt identity.");
         if (stage.UpstreamStageIds is null)
-            errors.Add($"Stage '{stage.StageId}' has no upstream dependency collection.");
+            AddError(errors, $"Stage '{stage.StageId}' has no upstream dependency collection.");
         if (!Enum.IsDefined(stage.Status))
-            errors.Add($"Stage '{stage.StageId}' has an unknown status value.");
+            AddError(errors, $"Stage '{stage.StageId}' has an unknown status value.");
 
         var terminalEvidenceRequired = stage.Status is DependencyStageStatus.Passed or DependencyStageStatus.Failed;
         if (terminalEvidenceRequired && !HasAcceptedEvidence(stage.Evidence, candidate, pipelineAttemptId, stage.AttemptId))
-            errors.Add($"Terminal stage '{stage.StageId}' requires accepted, fully bound campaign evidence.");
+            AddError(errors, $"Terminal stage '{stage.StageId}' requires accepted, fully bound campaign evidence.");
         if (stage.Evidence is { } evidence)
         {
             if (!Enum.IsDefined(evidence.ValidationState))
-                errors.Add($"Stage '{stage.StageId}' has an unknown evidence validation state.");
+                AddError(errors, $"Stage '{stage.StageId}' has an unknown evidence validation state.");
             if (evidence.ValidationState == DependencyEvidenceState.Accepted)
             {
                 if (stage.Status is not (DependencyStageStatus.Passed or DependencyStageStatus.Failed))
-                    errors.Add($"Stage '{stage.StageId}' cannot carry accepted evidence while its status is '{stage.Status}'.");
+                    AddError(errors, $"Stage '{stage.StageId}' cannot carry accepted evidence while its status is '{stage.Status}'.");
                 if (string.IsNullOrWhiteSpace(evidence.ProfileId) || evidence.ProfileVersion < 1 ||
                     !IsSha256(evidence.ProfileDigest) || string.IsNullOrWhiteSpace(evidence.ProviderRunId) ||
                     !IsSha256(evidence.ReportDigest) || string.IsNullOrWhiteSpace(evidence.ProviderId) ||
@@ -180,12 +183,12 @@ public static class DependencyGraphEvaluator
                     !IsSha256(evidence.EvidenceBundleDigest) || !IsHttpsReference(evidence.EvidenceReference) ||
                     !string.Equals(evidence.PipelineAttemptId, pipelineAttemptId, StringComparison.Ordinal) ||
                     !string.Equals(evidence.StageAttemptId, stage.AttemptId, StringComparison.Ordinal))
-                    errors.Add($"Stage '{stage.StageId}' has incomplete accepted evidence identity.");
+                    AddError(errors, $"Stage '{stage.StageId}' has incomplete accepted evidence identity.");
             }
             else if (evidence.ValidationState == DependencyEvidenceState.Rejected &&
                      stage.Status is not (DependencyStageStatus.Invalid or DependencyStageStatus.Untrusted))
             {
-                errors.Add($"Stage '{stage.StageId}' has rejected evidence but is not marked Invalid or Untrusted.");
+                AddError(errors, $"Stage '{stage.StageId}' has rejected evidence but is not marked Invalid or Untrusted.");
             }
         }
     }
@@ -242,8 +245,16 @@ public static class DependencyGraphEvaluator
         }
 
         if (order.Count != stages.Count)
-            errors.Add("Dependency graph contains a cycle.");
+            AddError(errors, "Dependency graph contains a cycle.");
         return order;
+    }
+
+    private static void AddError(List<string> errors, string message)
+    {
+        if (errors.Count < DependencyGraphResourceLimits.MaxValidationErrors - 1)
+            errors.Add(message);
+        else if (errors.Count == DependencyGraphResourceLimits.MaxValidationErrors - 1)
+            errors.Add("Additional validation errors omitted by the schema-v1 diagnostic limit.");
     }
 
     private static bool IsRepository(string? value) =>
