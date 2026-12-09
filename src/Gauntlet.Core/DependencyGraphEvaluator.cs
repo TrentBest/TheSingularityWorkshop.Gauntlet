@@ -87,10 +87,13 @@ public static class DependencyGraphEvaluator
     {
         var validation = Validate(snapshot);
         if (!validation.IsValid)
+        {
+            var boundedRequiredCount = snapshot.Stages is { Count: <= DependencyGraphResourceLimits.MaxStages }
+                ? snapshot.Stages.Count(x => x is not null && x.Required)
+                : 0;
             return new DependencyGraphEvaluation(
-                DependencyGraphStatus.Invalid, 0,
-                snapshot.Stages?.Where(x => x is not null).Count(x => x.Required) ?? 0,
-                validation.Errors);
+                DependencyGraphStatus.Invalid, 0, boundedRequiredCount, validation.Errors);
+        }
 
         var required = snapshot.Stages.Where(x => x.Required).ToArray();
         var passed = required.Count(x => x.Status == DependencyStageStatus.Passed);
