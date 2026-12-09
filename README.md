@@ -93,11 +93,11 @@ See [Architecture](docs/ARCHITECTURE.md), [Run Contract](docs/RUN_CONTRACT.md), 
 
 ## 🟢 04 — See it in a minute
 
-The first executable milestone is a deliberately vulnerable but harmless fixture. Gauntlet will challenge it, report deterministic findings, replay a repaired fixture, and demonstrate both a failed and a survived run.
+The deliberately vulnerable but harmless fixture and Gauntlet-owned sequential in-process probe runner are implemented. The fixture demonstrates reproducible findings and a failed campaign; the runner executes only trusted Gauntlet-owned probes and does not execute candidate-supplied code. Its elapsed-time check is cooperative, not a sandbox or hard timeout.
 
-No real MicroBundle or Experience is treated as a proving target until the runner's isolation, resource limits, provenance, and cleanup behavior have been verified.
+No real MicroBundle or Experience is treated as a candidate-execution target until a host-owned strong-isolation adapter, OS-level resource enforcement, provenance, and cleanup behavior have been independently qualified.
 
-The animated badge will have four truthful presentations:
+The animated badge uses four truthful presentations:
 
 - **Yellow — untested:** no valid completed campaign exists for this candidate; the apparatus is still.
 - **Red — failed:** the exact candidate failed; the knight repeatedly meets the apparatus and is defeated.
