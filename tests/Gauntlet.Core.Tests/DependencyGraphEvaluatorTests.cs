@@ -9,6 +9,7 @@ public sealed class DependencyGraphEvaluatorTests
     private const string Digest = "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
     private const string Commit = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
     private const int MaxStages = 256;
+    private const int MaxIdentifierLength = 256;
     private const int MaxDependencyEdges = 4096;
     private const int MaxValidationErrors = 64;
 
@@ -396,7 +397,7 @@ public sealed class DependencyGraphEvaluatorTests
     {
         var snapshot = new DependencyGraphSnapshot(
             DependencyGraphSnapshot.CurrentSchemaVersion, "snapshot-1", "not-computed", "pipeline-attempt-1",
-            new[] { Stage(new string('x', DependencyGraphResourceLimits.MaxIdentifierLength + 1)) });
+            new[] { Stage(new string('x', MaxIdentifierLength + 1)) });
 
         var validation = DependencyGraphEvaluator.Validate(snapshot);
 
