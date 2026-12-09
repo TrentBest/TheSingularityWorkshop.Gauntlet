@@ -9,13 +9,7 @@ var input = Get(arguments, "input", "samples/DependencyMachineBadge/fixtures/par
 var output = Path.GetFullPath(Get(arguments, "output", "artifacts/dependency-machine.svg"));
 const int maxInputBytes = 2 * 1024 * 1024;
 const int maxJsonDepth = 32;
-var inputInfo = new FileInfo(input);
-if (!inputInfo.Exists || inputInfo.Length > maxInputBytes)
-    throw new InvalidDataException($"Dependency graph input must not exceed {maxInputBytes} bytes.");
-
-var jsonBytes = File.ReadAllBytes(input);
-if (jsonBytes.Length > maxInputBytes)
-    throw new InvalidDataException($"Dependency graph input must not exceed {maxInputBytes} bytes.");
+var jsonBytes = ReadBoundedFile(input, maxInputBytes);
 
 // Parse once with an explicit depth ceiling and reject duplicate decoded property names
 // before mapping the bounded JSON document into the versioned contract.
@@ -389,6 +383,26 @@ static string Shorten(string value) => value.Length <= 18 ? value : value[..18];
 static string Get(IReadOnlyDictionary<string, string> values, string key, string fallback) =>
     values.TryGetValue(key, out var value) ? value : fallback;
 
+
+static byte[] ReadBoundedFile(string path, int maxBytes)
+{
+    using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+    if (stream.Length > maxBytes)
+        throw new InvalidDataException($"Dependency graph input must not exceed {maxBytes} bytes.");
+
+    using var buffer = new MemoryStream((int)Math.Min(stream.Length, maxBytes));
+    var chunk = new byte[81920];
+    var total = 0;
+    int read;
+    while ((read = stream.Read(chunk, 0, chunk.Length)) > 0)
+    {
+        total += read;
+        if (total > maxBytes)
+            throw new InvalidDataException($"Dependency graph input must not exceed {maxBytes} bytes.");
+        buffer.Write(chunk, 0, read);
+    }
+    return buffer.ToArray();
+}
 
 static void RejectDuplicateProperties(JsonElement element, string path)
 {
