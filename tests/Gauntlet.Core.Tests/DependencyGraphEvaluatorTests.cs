@@ -327,6 +327,94 @@ public sealed class DependencyGraphEvaluatorTests
         Assert.Single(graph.Stages);
     }
 
+
+    [Fact]
+    public void Accepts_the_exact_schema_v1_stage_limit()
+    {
+        var stages = Enumerable.Range(0, DependencyGraphResourceLimits.MaxStages)
+            .Select(index => Stage($"stage-{index:D3}"))
+            .ToArray();
+
+        var validation = DependencyGraphEvaluator.Validate(Graph(stages));
+
+        Assert.True(validation.IsValid, string.Join(Environment.NewLine, validation.Errors));
+        Assert.Equal(DependencyGraphResourceLimits.MaxStages, validation.TopologicalStageIds.Count);
+    }
+
+    [Fact]
+    public void Rejects_one_stage_over_the_schema_v1_limit_before_digest_work()
+    {
+        var stages = Enumerable.Range(0, DependencyGraphResourceLimits.MaxStages + 1)
+            .Select(index => Stage($"stage-{index:D3}"))
+            .ToArray();
+        var snapshot = new DependencyGraphSnapshot(
+            DependencyGraphSnapshot.CurrentSchemaVersion, "snapshot-1", "not-computed", "pipeline-attempt-1", stages);
+
+        var validation = DependencyGraphEvaluator.Validate(snapshot);
+
+        Assert.False(validation.IsValid);
+        Assert.Single(validation.Errors);
+        Assert.Contains($"stage count exceeds {DependencyGraphResourceLimits.MaxStages}", validation.Errors[0]);
+    }
+
+    [Fact]
+    public void Accepts_the_exact_schema_v1_edge_limit_and_caps_diagnostics()
+    {
+        var upstream = Enumerable.Range(0, DependencyGraphResourceLimits.MaxDependencyEdges)
+            .Select(index => $"missing-{index:D4}")
+            .ToArray();
+        var validation = DependencyGraphEvaluator.Validate(Graph(Stage("core", upstream)));
+
+        Assert.False(validation.IsValid);
+        Assert.Equal(DependencyGraphResourceLimits.MaxValidationErrors, validation.Errors.Count);
+        Assert.Contains("Additional validation errors omitted", validation.Errors[^1]);
+        Assert.DoesNotContain(validation.Errors, error => error.Contains("resource limit", StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public void Rejects_one_edge_over_the_schema_v1_limit_before_digest_work()
+    {
+        var upstream = Enumerable.Range(0, DependencyGraphResourceLimits.MaxDependencyEdges + 1)
+            .Select(index => $"missing-{index:D4}")
+            .ToArray();
+        var snapshot = new DependencyGraphSnapshot(
+            DependencyGraphSnapshot.CurrentSchemaVersion, "snapshot-1", "not-computed", "pipeline-attempt-1",
+            new[] { Stage("core", upstream) });
+
+        var validation = DependencyGraphEvaluator.Validate(snapshot);
+
+        Assert.False(validation.IsValid);
+        Assert.Single(validation.Errors);
+        Assert.Contains($"total dependency edges exceed {DependencyGraphResourceLimits.MaxDependencyEdges}", validation.Errors[0]);
+    }
+
+    [Fact]
+    public void Rejects_oversized_identifiers_before_digest_work()
+    {
+        var snapshot = new DependencyGraphSnapshot(
+            DependencyGraphSnapshot.CurrentSchemaVersion, "snapshot-1", "not-computed", "pipeline-attempt-1",
+            new[] { Stage(new string('x', DependencyGraphResourceLimits.MaxIdentifierLength + 1)) });
+
+        var validation = DependencyGraphEvaluator.Validate(snapshot);
+
+        Assert.False(validation.IsValid);
+        Assert.Single(validation.Errors);
+        Assert.Contains("oversized identifier or reference", validation.Errors[0]);
+    }
+
+    [Fact]
+    public void Bounds_validation_diagnostics_for_many_malformed_stages()
+    {
+        var graph = Graph(Enumerable.Range(0, DependencyGraphResourceLimits.MaxStages)
+            .Select(_ => Stage(string.Empty)).ToArray());
+
+        var validation = DependencyGraphEvaluator.Validate(graph);
+
+        Assert.False(validation.IsValid);
+        Assert.Equal(DependencyGraphResourceLimits.MaxValidationErrors, validation.Errors.Count);
+        Assert.Contains("Additional validation errors omitted", validation.Errors[^1]);
+    }
+
     private static DependencyGraphSnapshot Graph(params DependencyStage[] stages) =>
         DependencyGraphSnapshotIntegrity.Seal(
             new DependencyGraphSnapshot(DependencyGraphSnapshot.CurrentSchemaVersion, "snapshot-1", Digest, "pipeline-attempt-1", stages));
