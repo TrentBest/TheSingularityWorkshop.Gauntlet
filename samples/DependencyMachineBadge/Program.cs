@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using TheSingularityWorkshop.Gauntlet;
 using TheSingularityWorkshop.Workshop.Gui;
 using TheSingularityWorkshop.Workshop.Gui.Svg;
@@ -6,10 +7,30 @@ using TheSingularityWorkshop.Workshop.Gui.Svg;
 var arguments = ParseArguments(args);
 var input = Get(arguments, "input", "samples/DependencyMachineBadge/fixtures/parallel-join.json");
 var output = Path.GetFullPath(Get(arguments, "output", "artifacts/dependency-machine.svg"));
-var json = File.ReadAllText(input);
+const int maxInputBytes = 2 * 1024 * 1024;
+const int maxJsonDepth = 32;
+var inputInfo = new FileInfo(input);
+if (!inputInfo.Exists || inputInfo.Length > maxInputBytes)
+    throw new InvalidDataException($"Dependency graph input must not exceed {maxInputBytes} bytes.");
+
+var jsonBytes = File.ReadAllBytes(input);
+if (jsonBytes.Length > maxInputBytes)
+    throw new InvalidDataException($"Dependency graph input must not exceed {maxInputBytes} bytes.");
+
+// Parse once with an explicit depth ceiling and reject duplicate decoded property names
+// before mapping the bounded JSON document into the versioned contract.
+using (var document = JsonDocument.Parse(jsonBytes, new JsonDocumentOptions { MaxDepth = maxJsonDepth }))
+    RejectDuplicateProperties(document.RootElement, "$");
+
 var snapshot = JsonSerializer.Deserialize<DependencyGraphSnapshot>(
-    json,
-    new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+    jsonBytes,
+    new JsonSerializerOptions
+    {
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        PropertyNameCaseInsensitive = false,
+        UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
+        MaxDepth = maxJsonDepth
+    })
     ?? throw new InvalidDataException("Dependency graph fixture did not contain a snapshot.");
 
 var validation = DependencyGraphEvaluator.Validate(snapshot);
@@ -367,6 +388,27 @@ static string SafeId(string value) => "id-" + Convert.ToHexString(System.Text.En
 static string Shorten(string value) => value.Length <= 18 ? value : value[..18];
 static string Get(IReadOnlyDictionary<string, string> values, string key, string fallback) =>
     values.TryGetValue(key, out var value) ? value : fallback;
+
+
+static void RejectDuplicateProperties(JsonElement element, string path)
+{
+    if (element.ValueKind == JsonValueKind.Object)
+    {
+        var names = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var property in element.EnumerateObject())
+        {
+            if (!names.Add(property.Name))
+                throw new InvalidDataException($"Duplicate JSON property '{property.Name}' at {path}.");
+            RejectDuplicateProperties(property.Value, path + "." + property.Name);
+        }
+    }
+    else if (element.ValueKind == JsonValueKind.Array)
+    {
+        var index = 0;
+        foreach (var item in element.EnumerateArray())
+            RejectDuplicateProperties(item, $"{path}[{index++}]");
+    }
+}
 
 static Dictionary<string, string> ParseArguments(string[] values)
 {
