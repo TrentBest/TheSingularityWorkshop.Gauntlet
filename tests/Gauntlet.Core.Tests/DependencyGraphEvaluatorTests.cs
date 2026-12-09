@@ -8,6 +8,9 @@ public sealed class DependencyGraphEvaluatorTests
 {
     private const string Digest = "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
     private const string Commit = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
+    private const int MaxStages = 256;
+    private const int MaxDependencyEdges = 4096;
+    private const int MaxValidationErrors = 64;
 
     [Fact]
     public void Validates_dag_and_returns_deterministic_topological_order()
@@ -331,20 +334,20 @@ public sealed class DependencyGraphEvaluatorTests
     [Fact]
     public void Accepts_the_exact_schema_v1_stage_limit()
     {
-        var stages = Enumerable.Range(0, DependencyGraphResourceLimits.MaxStages)
+        var stages = Enumerable.Range(0, MaxStages)
             .Select(index => Stage($"stage-{index:D3}"))
             .ToArray();
 
         var validation = DependencyGraphEvaluator.Validate(Graph(stages));
 
         Assert.True(validation.IsValid, string.Join(Environment.NewLine, validation.Errors));
-        Assert.Equal(DependencyGraphResourceLimits.MaxStages, validation.TopologicalStageIds.Count);
+        Assert.Equal(MaxStages, validation.TopologicalStageIds.Count);
     }
 
     [Fact]
     public void Rejects_one_stage_over_the_schema_v1_limit_before_digest_work()
     {
-        var stages = Enumerable.Range(0, DependencyGraphResourceLimits.MaxStages + 1)
+        var stages = Enumerable.Range(0, MaxStages + 1)
             .Select(index => Stage($"stage-{index:D3}"))
             .ToArray();
         var snapshot = new DependencyGraphSnapshot(
@@ -354,19 +357,19 @@ public sealed class DependencyGraphEvaluatorTests
 
         Assert.False(validation.IsValid);
         Assert.Single(validation.Errors);
-        Assert.Contains($"stage count exceeds {DependencyGraphResourceLimits.MaxStages}", validation.Errors[0]);
+        Assert.Contains($"stage count exceeds {MaxStages}", validation.Errors[0]);
     }
 
     [Fact]
     public void Accepts_the_exact_schema_v1_edge_limit_and_caps_diagnostics()
     {
-        var upstream = Enumerable.Range(0, DependencyGraphResourceLimits.MaxDependencyEdges)
+        var upstream = Enumerable.Range(0, MaxDependencyEdges)
             .Select(index => $"missing-{index:D4}")
             .ToArray();
         var validation = DependencyGraphEvaluator.Validate(Graph(Stage("core", upstream)));
 
         Assert.False(validation.IsValid);
-        Assert.Equal(DependencyGraphResourceLimits.MaxValidationErrors, validation.Errors.Count);
+        Assert.Equal(MaxValidationErrors, validation.Errors.Count);
         Assert.Contains("Additional validation errors omitted", validation.Errors[^1]);
         Assert.DoesNotContain(validation.Errors, error => error.Contains("resource limit", StringComparison.OrdinalIgnoreCase));
     }
@@ -374,7 +377,7 @@ public sealed class DependencyGraphEvaluatorTests
     [Fact]
     public void Rejects_one_edge_over_the_schema_v1_limit_before_digest_work()
     {
-        var upstream = Enumerable.Range(0, DependencyGraphResourceLimits.MaxDependencyEdges + 1)
+        var upstream = Enumerable.Range(0, MaxDependencyEdges + 1)
             .Select(index => $"missing-{index:D4}")
             .ToArray();
         var snapshot = new DependencyGraphSnapshot(
@@ -385,7 +388,7 @@ public sealed class DependencyGraphEvaluatorTests
 
         Assert.False(validation.IsValid);
         Assert.Single(validation.Errors);
-        Assert.Contains($"total dependency edges exceed {DependencyGraphResourceLimits.MaxDependencyEdges}", validation.Errors[0]);
+        Assert.Contains($"total dependency edges exceed {MaxDependencyEdges}", validation.Errors[0]);
     }
 
     [Fact]
@@ -405,13 +408,13 @@ public sealed class DependencyGraphEvaluatorTests
     [Fact]
     public void Bounds_validation_diagnostics_for_many_malformed_stages()
     {
-        var graph = Graph(Enumerable.Range(0, DependencyGraphResourceLimits.MaxStages)
+        var graph = Graph(Enumerable.Range(0, MaxStages)
             .Select(_ => Stage(string.Empty)).ToArray());
 
         var validation = DependencyGraphEvaluator.Validate(graph);
 
         Assert.False(validation.IsValid);
-        Assert.Equal(DependencyGraphResourceLimits.MaxValidationErrors, validation.Errors.Count);
+        Assert.Equal(MaxValidationErrors, validation.Errors.Count);
         Assert.Contains("Additional validation errors omitted", validation.Errors[^1]);
     }
 
