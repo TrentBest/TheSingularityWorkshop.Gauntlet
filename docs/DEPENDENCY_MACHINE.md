@@ -40,6 +40,23 @@ Every dependency stage carries enough identity to prevent a green result driftin
 
 A mutable branch name is a locator, never candidate identity. A stage result is stale when any required source, artifact, profile, attempt, or graph identity no longer matches the pipeline snapshot. The stage-level `Required` flag controls whether that stage contributes directly to the aggregate gate; it does not soften or remove any declared dependency edge. An optional upstream stage must still pass before a downstream stage that declares it can start. Snapshot digests use `DependencyGraphSnapshotIntegrity.SerializeCanonical`: camelCase `System.Text.Json`, no indentation, declaration-order object properties, numeric enum values, ordinally sorted stage arrays, and ordinally sorted upstream IDs. SHA-256 of those UTF-8 bytes is represented as `sha256:` plus 64 lowercase hexadecimal characters. The digest detects mutation but is not an issuer signature. This graph-snapshot digest format is the initial schema-version-1 deterministic wire serialization; it is **not RFC 8785 JSON Canonicalization Scheme (JCS)**. The schema version identifies the graph contract, while this serializer's exact byte rules are defined by `DependencyGraphSnapshotIntegrity.SerializeCanonical` and its tests. RFC 8785 canonicalization is separately used by the host-receipt signature payload path in `Gauntlet.Security`, where the signature-excluded receipt JSON is canonicalized before domain-separated signing. The RFC 8785 test project validates official JCS vectors and the receipt-signature path; those tests do not convert the graph snapshot serializer into JCS.
 
+### Schema-v1 resource bounds
+
+The graph contract rejects oversized input before canonical digest serialization, sorting, or DAG evaluation. These are fixed schema-v1 ceilings:
+
+| Resource | Limit |
+|---|---:|
+| Stages per snapshot | 256 |
+| Total declared dependency edges | 4,096 |
+| Stage, attempt, repository, package, profile, provider, run, digest, and other identifier fields | 256 characters each |
+| Evidence artifact reference | 2,048 characters |
+| Canonical serialized snapshot | 2 MiB UTF-8 |
+| Validation diagnostics returned | 64 |
+
+The stage and edge counts are checked before graph traversal. Identifier/reference lengths are checked before serialization. Canonical byte size is checked before hashing. Validation stops accumulating diagnostics at the fixed cap and appends an explicit omission marker; it never silently truncates graph content or treats a resource-limit rejection as a valid partial graph. A caller must enforce a raw transport/body byte limit and JSON parser depth limit **before deserialization** as well; these in-memory contract limits do not replace parser-level protection.
+
+Changing these ceilings is a schema/compatibility decision, not an operational knob. A limit rejection is invalid input, never a partially accepted graph. The candidate-identity digest path applies the same identifier-field ceiling to its standalone record.
+
 ### Stage states
 
 | State | Meaning | Machine behavior |
