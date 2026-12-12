@@ -20,7 +20,7 @@
 
 **Release readiness: NOT READY — owner review and explicit publication approval required.**
 
-The authoritative working release checklist is [docs/RELEASE_READINESS.md](docs/RELEASE_READINESS.md). It records implementation gates, required evidence, known blockers, exact-candidate verification, and the final owner approval boundary. Keep it current as work progresses.
+The authoritative working release checklist is [docs/RELEASE_READINESS.md](docs/RELEASE_READINESS.md). It records implementation gates, required evidence, known blockers, exact-candidate verification, and the final owner approval boundary. Keep it current as work progresses. The latest exact-head evidence and current blockers are recorded in the [2026-12-12 verification checkpoint](docs/VERIFICATION_CHECKPOINT_2026-12-12.md).
 
 **Software should earn its release.** Gauntlet is the Workshop's adversarial proving ground for MicroBundles and Experiences: it challenges a precisely identified candidate with bounded, reproducible probes, records what breaks, and returns evidence that the release pipeline can independently verify.
 
